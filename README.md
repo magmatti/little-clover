@@ -1,2 +1,3 @@
-# little-clover
-Marketing website for florist shop. Built with Astro + TypeScript, deployed on Cloudflare.
+# Florist store marketing site
+
+To be filled.
