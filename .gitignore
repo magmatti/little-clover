@@ -1,11 +1,11 @@
-# --- Build output ---
+# build output
 dist/
 .astro/
 
-# --- Dependencies ---
+# dependencies
 node_modules/
 
-# --- Secrets and local config (never commit) ---
+# secrets and local config (never commit)
 .env
 .env.*
 !.env.example
@@ -13,31 +13,34 @@ node_modules/
 .dev.vars.*
 *.local
 
-# --- Cloudflare / Wrangler local state ---
+# cloudflare / wrangler local state
 .wrangler/
 
-# --- Original photos with metadata (strip EXIF before moving to src/) ---
+# original photos with metadata (strip EXIF before moving to src/)
 photos-original/
 
-# --- Logs ---
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.log
 
-# --- Test and audit reports ---
+# test and audit reports
 coverage/
 .lighthouseci/
 
-# --- Editors ---
+# editors
 .idea/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 *.swp
 
-# --- OS files ---
+# os files
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# agents
+CLAUDE.md
