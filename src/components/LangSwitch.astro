@@ -1,0 +1,70 @@
+---
+import FlagGb from "../assets/icons/flag_gb.svg";
+import FlagPl from "../assets/icons/flag_pl.svg";
+import { langs, languages, type PageKey } from "../i18n/ui";
+import { getLang, getPageUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+  page?: PageKey;
+  compact?: boolean;
+}
+
+const { page = "home", compact = false } = Astro.props;
+const current = getLang(Astro.currentLocale);
+const other = langs.find((lang) => lang !== current) ?? current;
+const t = useTranslations(current);
+
+const flags = { pl: FlagPl, en: FlagGb };
+const flagClass =
+  "h-3.25 w-4.5 rounded-[3px] shadow-[0_0_0_1px_rgb(31_42_34/0.18)]";
+const CurrentFlag = flags[current];
+---
+
+{compact ? (
+  <a
+    href={getPageUrl(page, other)}
+    hreflang={other}
+    aria-label={`${current.toUpperCase()}, ${languages[other]}`}
+    class="bg-green-pale text-green inline-flex h-11 shrink-0 items-center gap-1.25 rounded-full border-4 border-transparent bg-clip-padding pr-2 pl-1.5 text-xs leading-none font-semibold"
+  >
+    <CurrentFlag
+      id={undefined}
+      class={flagClass}
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden="true"
+    />
+    {current.toUpperCase()}
+  </a>
+) : (
+  <nav
+    aria-label={t("langSwitch.label")}
+    class="bg-green-pale inline-flex items-center gap-0.5 rounded-full p-0.5 text-xs leading-none font-semibold"
+  >
+    {langs.map((lang) => {
+      const Flag = flags[lang];
+      return (
+        <a
+          href={getPageUrl(page, lang)}
+          lang={lang}
+          hreflang={lang}
+          aria-label={`${lang.toUpperCase()}, ${languages[lang]}`}
+          aria-current={lang === current ? "true" : undefined}
+          class:list={[
+            "relative inline-flex min-h-7.5 items-center before:absolute before:inset-x-0 before:-inset-y-1.75 gap-1.25 rounded-full pr-2.5 pl-2 transition-colors motion-reduce:transition-none",
+            lang === current
+              ? "text-ink bg-white shadow-[0_1px_3px_rgb(31_42_34/0.14)]"
+              : "text-muted",
+          ]}
+        >
+          <Flag
+            id={undefined}
+            class={flagClass}
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+          />
+          {lang.toUpperCase()}
+        </a>
+      );
+    })}
+  </nav>
+)}

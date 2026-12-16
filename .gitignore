@@ -33,9 +33,6 @@ coverage/
 !.vscode/settings.json
 *.swp
 
-# github
-.github/
-
 # os files
 .DS_Store
 Thumbs.db
