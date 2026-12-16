@@ -40,6 +40,5 @@ desktop.ini
 
 # agents
 CLAUDE.md
-assets/
 agents/
 .claude/
