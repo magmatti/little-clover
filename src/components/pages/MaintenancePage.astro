@@ -1,0 +1,77 @@
+---
+import { Image, Picture } from "astro:assets";
+import MapPin from "../../assets/icons/map_pin.svg";
+import logo from "../../assets/logo/koniczynka_logo_horizontal.png";
+import entrance from "../../assets/photos/shop/entrance.jpg";
+import { shop } from "../../data/shop";
+import { getLang, useTranslations } from "../../i18n/utils";
+import Base from "../../layouts/Base.astro";
+import ContactButtons from "../ContactButtons.astro";
+import LangSwitch from "../LangSwitch.astro";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<Base
+  title={t("maintenance.pageTitle", { name: shop.name })}
+  description={t("maintenance.description", { name: shop.name })}
+>
+  <div class="flex flex-col lg:min-h-screen lg:flex-row">
+    <div class="relative md:order-last lg:grow lg:basis-130">
+      <Picture
+        src={entrance}
+        alt={t("maintenance.photoAlt")}
+        formats={["avif", "webp"]}
+        layout="full-width"
+        sizes="(min-width: 1024px) 43vw, 100vw"
+        priority
+        class="aspect-4/3 w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+      />
+      <div class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 md:hidden">
+        <LangSwitch compact />
+      </div>
+    </div>
+
+    <main class="px-5 pt-9 pb-[calc(2rem+env(safe-area-inset-bottom))] md:px-18 md:pt-16 md:pb-8 lg:flex lg:grow lg:basis-176 lg:flex-col lg:justify-center lg:px-12 xl:px-18">
+      <div class="md:max-w-140">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 md:mb-12">
+          <Image
+            src={logo}
+            alt={shop.name}
+            width={394}
+            densities={[1, 2]}
+            loading="eager"
+            class="h-22 w-auto md:h-29"
+          />
+          <div class="hidden md:block">
+            <LangSwitch />
+          </div>
+        </div>
+        <h1 class="font-display mb-4 text-[2rem] leading-[1.12] font-medium md:text-5xl md:leading-[1.12]">
+          {t("maintenance.title")}
+        </h1>
+        <p class="text-muted mb-3 text-[1.0625rem] md:text-[1.1875rem]">
+          {t("maintenance.lead")}
+        </p>
+        <p class="mb-7 md:text-[1.0625rem]">{t("maintenance.orders")}</p>
+        <ContactButtons />
+        <p class="text-muted mt-7 text-center text-[0.9375rem] md:mt-9 md:text-left">
+          <span class="whitespace-nowrap">
+            <MapPin
+              class="text-green mr-2 inline size-4.5 stroke-[1.8] align-[-3px]"
+              aria-hidden="true"
+            />
+            {shop.street},
+          </span>{" "}
+          <span class="whitespace-nowrap">{shop.city}</span>
+        </p>
+      </div>
+      <p class="text-muted-soft mt-10 text-center text-[0.8125rem] md:mt-14 md:text-left">
+        {t("common.copyright", {
+          year: new Date().getFullYear(),
+          name: shop.name,
+        })}
+      </p>
+    </main>
+  </div>
+</Base>

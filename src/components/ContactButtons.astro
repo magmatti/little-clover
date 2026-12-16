@@ -1,0 +1,25 @@
+---
+import Phone from "../assets/icons/phone.svg";
+import { shop } from "../data/shop";
+import { getLang, useTranslations } from "../i18n/utils";
+import Button from "./Button.astro";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<div class="flex flex-col gap-3 md:flex-row md:flex-wrap">
+  <Button href={shop.phoneHref}>
+    <Phone class="size-4.5 shrink-0 stroke-[1.8]" aria-hidden="true" />
+    {t("action.callNumber", { phone: shop.phone })}
+  </Button>
+  <Button href={shop.whatsappHref} variant="secondary">
+    <img
+      src="/brand/whatsapp/whatsapp_glyph_green.svg"
+      alt=""
+      width="22"
+      height="22"
+      class="size-5.5 shrink-0"
+    />
+    {t("action.whatsapp")}
+  </Button>
+</div>

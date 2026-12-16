@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  variant?: "primary" | "secondary";
+}
+
+const { variant = "primary", class: className, ...attrs } = Astro.props;
+
+const variants = {
+  primary: "bg-green text-white",
+  secondary: "border-green text-green border-[1.5px]",
+};
+---
+
+<a
+  class:list={[
+    "inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full pr-7 pl-6 font-semibold",
+    variants[variant],
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+</a>

@@ -1,0 +1,38 @@
+---
+import { Font } from "astro:assets";
+import { getLang } from "../i18n/utils";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/koniczynka_favicon_32.png"
+    />
+    <link rel="apple-touch-icon" href="/koniczynka_favicon_180.png" />
+    <Font cssVariable="--font-montserrat" />
+    <Font cssVariable="--font-playfair-display" />
+  </head>
+  <body class="bg-cream text-ink font-sans leading-[1.65]">
+    <slot />
+  </body>
+</html>
