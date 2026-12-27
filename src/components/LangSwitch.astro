@@ -15,8 +15,6 @@ const other = langs.find((lang) => lang !== current) ?? current;
 const t = useTranslations(current);
 
 const flags = { pl: FlagPl, en: FlagGb };
-const flagClass =
-  "h-3.25 w-4.5 rounded-[3px] shadow-[0_0_0_1px_rgb(31_42_34/0.18)]";
 const CurrentFlag = flags[current];
 ---
 
@@ -25,21 +23,18 @@ const CurrentFlag = flags[current];
     href={getPageUrl(page, other)}
     hreflang={other}
     aria-label={`${current.toUpperCase()}, ${languages[other]}`}
-    class="bg-green-pale text-green inline-flex h-11 shrink-0 items-center gap-1.25 rounded-full border-4 border-transparent bg-clip-padding pr-2 pl-1.5 text-xs leading-none font-semibold"
+    class="compact"
   >
     <CurrentFlag
       id={undefined}
-      class={flagClass}
+      class="flag"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
     />
     {current.toUpperCase()}
   </a>
 ) : (
-  <nav
-    aria-label={t("langSwitch.label")}
-    class="bg-green-pale inline-flex items-center gap-0.5 rounded-full p-0.5 text-xs leading-none font-semibold"
-  >
+  <nav aria-label={t("langSwitch.label")} class="switch">
     {langs.map((lang) => {
       const Flag = flags[lang];
       return (
@@ -49,16 +44,11 @@ const CurrentFlag = flags[current];
           hreflang={lang}
           aria-label={`${lang.toUpperCase()}, ${languages[lang]}`}
           aria-current={lang === current ? "true" : undefined}
-          class:list={[
-            "relative inline-flex min-h-7.5 items-center before:absolute before:inset-x-0 before:-inset-y-1.75 gap-1.25 rounded-full pr-2.5 pl-2 transition-colors motion-reduce:transition-none",
-            lang === current
-              ? "text-ink bg-white shadow-[0_1px_3px_rgb(31_42_34/0.14)]"
-              : "text-muted",
-          ]}
+          class="option"
         >
           <Flag
             id={undefined}
-            class={flagClass}
+            class="flag"
             preserveAspectRatio="xMidYMid slice"
             aria-hidden="true"
           />
@@ -68,3 +58,72 @@ const CurrentFlag = flags[current];
     })}
   </nav>
 )}
+
+<style>
+  .compact,
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background-color: var(--color-green-pale);
+    font-size: var(--text-label);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .compact {
+    flex-shrink: 0;
+    gap: 0.3125rem;
+    height: 2.75rem;
+    padding-right: 0.5rem;
+    padding-left: 0.375rem;
+    border: 4px solid transparent;
+    background-clip: padding-box;
+    color: var(--color-green);
+  }
+
+  .switch {
+    gap: 0.125rem;
+    padding: 0.125rem;
+  }
+
+  .option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-height: 1.875rem;
+    padding-right: 0.625rem;
+    padding-left: 0.5rem;
+    border-radius: 999px;
+    color: var(--color-muted);
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  .option::before {
+    position: absolute;
+    inset: -0.4375rem 0;
+    content: "";
+  }
+
+  .option[aria-current="true"] {
+    background-color: white;
+    box-shadow: 0 1px 3px rgb(31 42 34 / 0.14);
+    color: var(--color-ink);
+  }
+
+  .flag {
+    width: 1.125rem;
+    height: 0.8125rem;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgb(31 42 34 / 0.18);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .option {
+      transition: none;
+    }
+  }
+</style>

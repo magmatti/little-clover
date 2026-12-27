@@ -7,9 +7,9 @@ import Button from "./Button.astro";
 const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<div class="flex flex-col gap-3 md:flex-row md:flex-wrap">
+<div class="buttons">
   <Button href={shop.phoneHref}>
-    <Phone class="size-4.5 shrink-0 stroke-[1.8]" aria-hidden="true" />
+    <Phone class="phone-icon" aria-hidden="true" />
     {t("action.callNumber", { phone: shop.phone })}
   </Button>
   <Button href={shop.whatsappHref} variant="secondary">
@@ -18,8 +18,35 @@ const t = useTranslations(getLang(Astro.currentLocale));
       alt=""
       width="22"
       height="22"
-      class="size-5.5 shrink-0"
+      class="whatsapp-icon"
     />
     {t("action.whatsapp")}
   </Button>
 </div>
+
+<style>
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .phone-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .whatsapp-icon {
+    flex-shrink: 0;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (min-width: 48rem) {
+    .buttons {
+      flex-flow: row wrap;
+    }
+  }
+</style>
