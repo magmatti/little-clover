@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 
-import tailwindcss from "@tailwindcss/vite";
-
 /** @type {[string, ...string[]]} */
 const latin = [
   "U+0000-00FF",
@@ -146,7 +144,4 @@ export default defineConfig({
       },
     },
   ],
-  vite: {
-    plugins: [tailwindcss()],
-  },
 });

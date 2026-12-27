@@ -1,6 +1,4 @@
-@import "tailwindcss";
-
-@theme {
+:root {
   --color-green: #2f6b45;
   --color-green-dark: #1e4a2f;
   --color-green-pale: #eaf1ea;
@@ -14,16 +12,70 @@
   --color-muted-strong: #3e463f;
   --color-muted-soft: #55605a;
   --color-footer-muted: #cfe0cf;
-}
 
-@theme inline {
   --font-sans: var(--font-montserrat);
   --font-display: var(--font-playfair-display);
+
+  --text-title: 2rem;
+  --text-lead: 1.0625rem;
+  --text-paragraph: 1rem;
+  --text-note: 0.9375rem;
+  --text-small: 0.8125rem;
+  --text-label: 0.75rem;
 }
 
-@layer base {
-  :focus-visible {
-    outline: 2px solid var(--color-green);
-    outline-offset: 2px;
+@media (min-width: 48rem) {
+  :root {
+    --text-title: 3rem;
+    --text-lead: 1.1875rem;
+    --text-paragraph: 1.0625rem;
   }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
 }

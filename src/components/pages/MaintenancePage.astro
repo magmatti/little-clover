@@ -16,8 +16,8 @@ const t = useTranslations(getLang(Astro.currentLocale));
   title={t("maintenance.pageTitle", { name: shop.name })}
   description={t("maintenance.description", { name: shop.name })}
 >
-  <div class="flex flex-col lg:min-h-screen lg:flex-row">
-    <div class="relative md:order-last lg:grow lg:basis-130">
+  <div class="page">
+    <div class="photo">
       <Picture
         src={entrance}
         alt={t("maintenance.photoAlt")}
@@ -25,48 +25,41 @@ const t = useTranslations(getLang(Astro.currentLocale));
         layout="full-width"
         sizes="(min-width: 1024px) 43vw, 100vw"
         priority
-        class="aspect-4/3 w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+        class="photo-image"
       />
-      <div class="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 md:hidden">
+      <div class="phone-switch">
         <LangSwitch compact />
       </div>
     </div>
 
-    <main class="px-5 pt-9 pb-[calc(2rem+env(safe-area-inset-bottom))] md:px-18 md:pt-16 md:pb-8 lg:flex lg:grow lg:basis-176 lg:flex-col lg:justify-center lg:px-12 xl:px-18">
-      <div class="md:max-w-140">
-        <div class="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 md:mb-12">
+    <main class="content">
+      <div class="message">
+        <div class="top">
           <Image
             src={logo}
             alt={shop.name}
             width={394}
             densities={[1, 2]}
             loading="eager"
-            class="h-22 w-auto md:h-29"
+            class="logo"
           />
-          <div class="hidden md:block">
+          <div class="desktop-switch">
             <LangSwitch />
           </div>
         </div>
-        <h1 class="font-display mb-4 text-[2rem] leading-[1.12] font-medium md:text-5xl md:leading-[1.12]">
-          {t("maintenance.title")}
-        </h1>
-        <p class="text-muted mb-3 text-[1.0625rem] md:text-[1.1875rem]">
-          {t("maintenance.lead")}
-        </p>
-        <p class="mb-7 md:text-[1.0625rem]">{t("maintenance.orders")}</p>
+        <h1 class="title">{t("maintenance.title")}</h1>
+        <p class="lead">{t("maintenance.lead")}</p>
+        <p class="orders">{t("maintenance.orders")}</p>
         <ContactButtons />
-        <p class="text-muted mt-7 text-center text-[0.9375rem] md:mt-9 md:text-left">
-          <span class="whitespace-nowrap">
-            <MapPin
-              class="text-green mr-2 inline size-4.5 stroke-[1.8] align-[-3px]"
-              aria-hidden="true"
-            />
+        <p class="address">
+          <span class="address-part">
+            <MapPin class="pin" aria-hidden="true" />
             {shop.street},
           </span>{" "}
-          <span class="whitespace-nowrap">{shop.city}</span>
+          <span class="address-part">{shop.city}</span>
         </p>
       </div>
-      <p class="text-muted-soft mt-10 text-center text-[0.8125rem] md:mt-14 md:text-left">
+      <p class="copyright">
         {t("common.copyright", {
           year: new Date().getFullYear(),
           name: shop.name,
@@ -75,3 +68,167 @@ const t = useTranslations(getLang(Astro.currentLocale));
     </main>
   </div>
 </Base>
+
+<style>
+  .page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photo {
+    position: relative;
+  }
+
+  .photo-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .phone-switch {
+    position: absolute;
+    top: calc(0.75rem + env(safe-area-inset-top));
+    right: 0.75rem;
+  }
+
+  .desktop-switch {
+    display: none;
+  }
+
+  .content {
+    padding: 2.25rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .logo {
+    width: auto;
+    height: 5.5rem;
+  }
+
+  .title {
+    margin-bottom: 1rem;
+    font-size: var(--text-title);
+    line-height: 1.12;
+  }
+
+  .lead {
+    margin-bottom: 0.75rem;
+    color: var(--color-muted);
+    font-size: var(--text-lead);
+  }
+
+  .orders {
+    margin-bottom: 1.75rem;
+    font-size: var(--text-paragraph);
+  }
+
+  .address {
+    margin-top: 1.75rem;
+    color: var(--color-muted);
+    font-size: var(--text-note);
+    text-align: center;
+  }
+
+  .address-part {
+    white-space: nowrap;
+  }
+
+  .pin {
+    display: inline;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: 0.5rem;
+    color: var(--color-green);
+    stroke-width: 1.8;
+    vertical-align: -3px;
+  }
+
+  .copyright {
+    margin-top: 2.5rem;
+    color: var(--color-muted-soft);
+    font-size: var(--text-small);
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .photo {
+      order: 1;
+    }
+
+    .phone-switch {
+      display: none;
+    }
+
+    .desktop-switch {
+      display: block;
+    }
+
+    .content {
+      padding: 4rem 4.5rem 2rem;
+    }
+
+    .message {
+      max-width: 35rem;
+    }
+
+    .top {
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      height: 7.25rem;
+    }
+
+    .address {
+      margin-top: 2.25rem;
+      text-align: left;
+    }
+
+    .copyright {
+      margin-top: 3.5rem;
+      text-align: left;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .page {
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    .photo {
+      flex: 1 1 32.5rem;
+    }
+
+    .photo-image {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .content {
+      display: flex;
+      flex: 1 1 44rem;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 3rem;
+      padding-left: 3rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .content {
+      padding-right: 4.5rem;
+      padding-left: 4.5rem;
+    }
+  }
+</style>

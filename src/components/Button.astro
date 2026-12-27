@@ -6,20 +6,32 @@ interface Props extends HTMLAttributes<"a"> {
 }
 
 const { variant = "primary", class: className, ...attrs } = Astro.props;
-
-const variants = {
-  primary: "bg-green text-white",
-  secondary: "border-green text-green border-[1.5px]",
-};
 ---
 
-<a
-  class:list={[
-    "inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full pr-7 pl-6 font-semibold",
-    variants[variant],
-    className,
-  ]}
-  {...attrs}
->
+<a class:list={["button", variant, className]} {...attrs}>
   <slot />
 </a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding-right: 1.75rem;
+    padding-left: 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .button.primary {
+    background-color: var(--color-green);
+    color: white;
+  }
+
+  .button.secondary {
+    border: 1.5px solid var(--color-green);
+    color: var(--color-green);
+  }
+</style>
