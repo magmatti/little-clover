@@ -1,0 +1,208 @@
+---
+import { Picture } from "astro:assets";
+import House from "../../assets/icons/house.svg";
+import Phone from "../../assets/icons/phone.svg";
+import interior from "../../assets/photos/shop/interior.jpg";
+import { shop } from "../../data/shop";
+import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
+import Base from "../../layouts/Base.astro";
+import Button from "../Button.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const links = [
+  { href: getPageUrl("services", lang), label: t("nav.services") },
+  { href: getPageUrl("gallery", lang), label: t("nav.gallery") },
+  { href: getPageUrl("contact", lang), label: t("nav.contact") },
+];
+---
+
+<Base
+  title={t("notFound.pageTitle", { name: shop.name })}
+  description={t("notFound.lead")}
+>
+  <main class="content">
+    <div class="message">
+      <p class="code">{t("notFound.code")}</p>
+      <h1 class="title">{t("notFound.title")}</h1>
+      <p class="lead">{t("notFound.lead")}</p>
+      <div class="buttons">
+        <Button href={getPageUrl("home", lang)}>
+          <House class="icon" aria-hidden="true" />
+          {t("action.goHome")}
+        </Button>
+        <Button href={shop.phoneHref} variant="secondary">
+          <Phone class="icon" aria-hidden="true" />
+          {t("action.callNumber", { phone: shop.phone })}
+        </Button>
+      </div>
+      <p class="links-label">{t("notFound.links")}</p>
+      <nav class="links" aria-label={t("notFound.navLabel")}>
+        {links.map(({ href, label }) => (
+          <a class="page-link" href={href}>
+            {label}{" "}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </nav>
+    </div>
+    <div class="photo">
+      <Picture
+        src={interior}
+        alt={t("common.interiorAlt")}
+        formats={["avif", "webp"]}
+        layout="full-width"
+        sizes="(min-width: 1280px) 588px, (min-width: 1040px) 46vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+        class="photo-image"
+      />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .content {
+    padding: 3rem 1.25rem 3.5rem;
+  }
+
+  .code {
+    margin-bottom: 1.25rem;
+    color: var(--color-green);
+    font-family: var(--font-display);
+    font-size: var(--text-error-code);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .title {
+    margin-bottom: 0.75rem;
+    font-size: var(--text-error-title);
+    line-height: 1.15;
+  }
+
+  .lead {
+    max-width: 30em;
+    margin-bottom: 1.75rem;
+    color: var(--color-muted);
+    font-size: var(--text-lead);
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .links-label {
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-muted);
+    font-size: var(--text-caption);
+  }
+
+  .links {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.25rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-green);
+    font-size: var(--text-page-link);
+    font-weight: 600;
+  }
+
+  .page-link:hover {
+    color: var(--color-green-dark);
+  }
+
+  .arrow {
+    font-family: var(--font-arrow);
+  }
+
+  .photo {
+    margin-top: 2.5rem;
+  }
+
+  .photo-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  @media (min-width: 48rem) {
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4rem;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem 6.5rem;
+    }
+
+    .message {
+      flex: 1 1 26.25rem;
+      min-width: 0;
+    }
+
+    .code {
+      margin-bottom: 1.75rem;
+    }
+
+    .title {
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      margin-bottom: 2.25rem;
+    }
+
+    .buttons {
+      flex-flow: row wrap;
+    }
+
+    .links-label {
+      margin-top: 2.5rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 2rem;
+      border-top: none;
+    }
+
+    .page-link {
+      display: inline-block;
+      min-height: 0;
+      padding: 0.625rem 0;
+      border-bottom: none;
+      text-decoration: underline;
+    }
+
+    .photo {
+      flex: 1 1 28.75rem;
+      min-width: 0;
+      margin-top: 0;
+    }
+
+    .photo-image {
+      aspect-ratio: 5 / 4;
+      border-radius: 16px;
+    }
+  }
+</style>

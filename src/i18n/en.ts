@@ -2,8 +2,10 @@ import type { Dictionary } from "./pl";
 
 export const en: Dictionary = {
   "action.callNumber": "Call: {phone}",
+  "action.goHome": "Back to the home page",
   "action.whatsapp": "Message us on WhatsApp",
   "common.copyright": "© {year} {name}",
+  "common.interiorAlt": "Inside of the flower shop, full of flowers",
   "langSwitch.label": "Język / Language",
   "maintenance.pageTitle": "Website temporarily unavailable – {name}",
   "maintenance.description":
@@ -13,4 +15,14 @@ export const en: Dictionary = {
   "maintenance.orders":
     "The flower shop is open as usual. We take orders by phone or WhatsApp.",
   "maintenance.photoAlt": "Entrance to the flower shop",
+  "nav.contact": "Contact",
+  "nav.gallery": "Gallery",
+  "nav.services": "Services",
+  "notFound.code": "404",
+  "notFound.lead":
+    "The page you are looking for doesn't exist or has been moved.",
+  "notFound.links": "You can go to:",
+  "notFound.navLabel": "Pages",
+  "notFound.pageTitle": "Page not found – {name}",
+  "notFound.title": "Page not found",
 };

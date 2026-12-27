@@ -11,5 +11,8 @@ export const ui: Record<Lang, Dictionary> = { pl, en };
 
 export const routes = {
   home: { pl: "", en: "" },
+  services: { pl: "uslugi", en: "services" },
+  gallery: { pl: "galeria", en: "gallery" },
+  contact: { pl: "kontakt", en: "contact" },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type PageKey = keyof typeof routes;

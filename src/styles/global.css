@@ -15,19 +15,27 @@
 
   --font-sans: var(--font-montserrat);
   --font-display: var(--font-playfair-display);
+  --font-arrow: system-ui, sans-serif;
 
+  --text-error-code: 5rem;
   --text-title: 2rem;
+  --text-error-title: 2rem;
   --text-lead: 1.0625rem;
+  --text-page-link: 1.0625rem;
   --text-paragraph: 1rem;
   --text-note: 0.9375rem;
+  --text-caption: 0.875rem;
   --text-small: 0.8125rem;
   --text-label: 0.75rem;
 }
 
 @media (min-width: 48rem) {
   :root {
+    --text-error-code: 7rem;
     --text-title: 3rem;
+    --text-error-title: 2.625rem;
     --text-lead: 1.1875rem;
+    --text-page-link: 0.9375rem;
     --text-paragraph: 1.0625rem;
   }
 }
