@@ -1,0 +1,33 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import type { PageKey } from "../i18n/ui";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  page?: PageKey;
+}
+
+const { title, description, page } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class="page">
+    <Header page={page} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+  }
+</style>

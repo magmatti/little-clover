@@ -5,7 +5,7 @@ import Phone from "../../assets/icons/phone.svg";
 import interior from "../../assets/photos/shop/interior.jpg";
 import { shop } from "../../data/shop";
 import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
-import Base from "../../layouts/Base.astro";
+import Page from "../../layouts/Page.astro";
 import Button from "../Button.astro";
 
 const lang = getLang(Astro.currentLocale);
@@ -18,11 +18,11 @@ const links = [
 ];
 ---
 
-<Base
+<Page
   title={t("notFound.pageTitle", { name: shop.name })}
   description={t("notFound.lead")}
 >
-  <main class="content">
+  <div class="content">
     <div class="message">
       <p class="code">{t("notFound.code")}</p>
       <h1 class="title">{t("notFound.title")}</h1>
@@ -59,8 +59,8 @@ const links = [
         class="photo-image"
       />
     </div>
-  </main>
-</Base>
+  </div>
+</Page>
 
 <style>
   .content {

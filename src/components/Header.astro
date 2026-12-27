@@ -1,0 +1,296 @@
+---
+import { Image } from "astro:assets";
+import Phone from "../assets/icons/phone.svg";
+import cloverIcon from "../assets/logo/koniczynka_icon.png";
+import logo from "../assets/logo/koniczynka_logo_horizontal.png";
+import { shop } from "../data/shop";
+import type { PageKey } from "../i18n/ui";
+import { getLang, getPageUrl, useTranslations } from "../i18n/utils";
+import Button from "./Button.astro";
+import LangSwitch from "./LangSwitch.astro";
+
+interface Props {
+  page?: PageKey;
+}
+
+const { page } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const pages = ["home", "services", "gallery", "contact"] as const;
+const links = pages.map((key) => ({
+  href: getPageUrl(key, lang),
+  label: t(`nav.${key}`),
+  current: key === page ? ("page" as const) : undefined,
+}));
+
+const homeHref = getPageUrl("home", lang);
+const homeLabel = t("nav.homeLabel", { name: shop.name });
+---
+
+<header class="header">
+  <div class="phone-bar">
+    <a class="brand" href={homeHref} aria-label={homeLabel}>
+      <Image
+        src={cloverIcon}
+        alt=""
+        width={32}
+        height={35}
+        densities={[1, 2, 3]}
+      />
+      <span class="brand-name">{shop.shortName}</span>
+    </a>
+    <LangSwitch page={page} compact />
+    <button
+      class="menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="phone-menu"
+      aria-label={t("nav.openMenu")}
+      data-open-label={t("nav.openMenu")}
+      data-close-label={t("nav.closeMenu")}
+    >
+      <span class="menu-icon"></span>
+    </button>
+  </div>
+
+  <nav class="phone-menu" id="phone-menu" aria-label={t("nav.label")} hidden>
+    {links.map(({ href, label, current }) => (
+      <a class="phone-link" href={href} aria-current={current}>
+        {label}
+      </a>
+    ))}
+    <div class="phone-call">
+      <Button href={shop.phoneHref}>
+        <Phone class="phone-icon" aria-hidden="true" />
+        {t("action.callNumber", { phone: shop.phone })}
+      </Button>
+    </div>
+  </nav>
+
+  <div class="desktop-bar">
+    <a class="logo-link" href={homeHref} aria-label={homeLabel}>
+      <Image
+        src={logo}
+        alt={shop.name}
+        width={394}
+        densities={[1, 2]}
+        class="logo"
+      />
+    </a>
+    <nav class="desktop-menu" aria-label={t("nav.label")}>
+      {links.map(({ href, label, current }) => (
+        <a class="desktop-link" href={href} aria-current={current}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="actions">
+      <LangSwitch page={page} />
+      <Button href={shop.phoneHref} size="small">
+        <Phone class="phone-icon" aria-hidden="true" />
+        {t("action.call")}
+      </Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".menu-button");
+  const menu = document.querySelector<HTMLElement>("#phone-menu");
+
+  function setMenuOpen(open: boolean) {
+    if (!button || !menu) return;
+    const { openLabel = "", closeLabel = "" } = button.dataset;
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? closeLabel : openLabel);
+    menu.hidden = !open;
+  }
+
+  button?.addEventListener("click", () => {
+    setMenuOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+</script>
+
+<style>
+  .header {
+    padding-top: env(safe-area-inset-top);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .phone-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    min-height: 3rem;
+    margin-right: auto;
+    color: var(--color-green);
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: var(--text-brand);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--color-green-pale);
+    color: var(--color-green);
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    position: relative;
+    width: 20px;
+    height: 14px;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    position: absolute;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    content: "";
+    transition:
+      top 0.25s ease,
+      width 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .menu-icon::before {
+    top: 3px;
+    width: 20px;
+  }
+
+  .menu-icon::after {
+    top: 9px;
+    width: 12px;
+  }
+
+  .menu-button[aria-expanded="true"] .menu-icon::before {
+    top: 6px;
+    transform: rotate(45deg);
+  }
+
+  .menu-button[aria-expanded="true"] .menu-icon::after {
+    top: 6px;
+    width: 20px;
+    transform: rotate(-45deg);
+  }
+
+  .phone-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .phone-link {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    border-bottom: 1px solid var(--color-line);
+    font-size: var(--text-menu);
+    font-weight: 500;
+  }
+
+  .phone-link[aria-current="page"],
+  .desktop-link[aria-current="page"] {
+    color: var(--color-green);
+    font-weight: 600;
+  }
+
+  .phone-call {
+    display: grid;
+    margin-top: 1rem;
+  }
+
+  .phone-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .desktop-bar {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .phone-bar,
+    .phone-menu {
+      padding-right: 2.5rem;
+      padding-left: 2.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .phone-bar,
+    .phone-menu {
+      display: none;
+    }
+
+    .desktop-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 1rem 2.5rem;
+    }
+
+    .logo-link {
+      flex: 0 1 24.625rem;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 100%;
+    }
+
+    .desktop-menu {
+      display: flex;
+      flex-shrink: 0;
+      gap: 2rem;
+      font-size: var(--text-note);
+      font-weight: 500;
+    }
+
+    .desktop-link {
+      padding: 0.625rem 0;
+    }
+
+    .actions {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-icon::before,
+    .menu-icon::after {
+      transition: none;
+    }
+  }
+</style>

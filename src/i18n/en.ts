@@ -1,11 +1,13 @@
 import type { Dictionary } from "./pl";
 
 export const en: Dictionary = {
+  "action.call": "Call",
   "action.callNumber": "Call: {phone}",
   "action.goHome": "Back to the home page",
   "action.whatsapp": "Message us on WhatsApp",
   "common.copyright": "© {year} {name}",
   "common.interiorAlt": "Inside of the flower shop, full of flowers",
+  "contact.whatsapp": "WhatsApp",
   "langSwitch.label": "Język / Language",
   "maintenance.pageTitle": "Website temporarily unavailable – {name}",
   "maintenance.description":
@@ -16,7 +18,12 @@ export const en: Dictionary = {
     "The flower shop is open as usual. We take orders by phone or WhatsApp.",
   "maintenance.photoAlt": "Entrance to the flower shop",
   "nav.contact": "Contact",
+  "nav.closeMenu": "Close menu",
   "nav.gallery": "Gallery",
+  "nav.home": "Home",
+  "nav.homeLabel": "{name} – home page",
+  "nav.label": "Menu",
+  "nav.openMenu": "Open menu",
   "nav.services": "Services",
   "notFound.code": "404",
   "notFound.lead":

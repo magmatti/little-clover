@@ -20,6 +20,8 @@
   --text-error-code: 5rem;
   --text-title: 2rem;
   --text-error-title: 2rem;
+  --text-brand: 1.625rem;
+  --text-menu: 1.125rem;
   --text-lead: 1.0625rem;
   --text-page-link: 1.0625rem;
   --text-paragraph: 1rem;
@@ -81,6 +83,10 @@ svg {
 img {
   max-width: 100%;
   height: auto;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 :focus-visible {
