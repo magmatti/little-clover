@@ -72,6 +72,19 @@ const t = useTranslations(getLang(Astro.currentLocale));
     if (event.key === "ArrowLeft") showPhoto(current - 1);
     if (event.key === "ArrowRight") showPhoto(current + 1);
   });
+
+  let startX = 0;
+  let canSwipe = false;
+  lightbox?.addEventListener("touchstart", (event) => {
+    const isZoomedIn = (window.visualViewport?.scale ?? 1) > 1.1;
+    canSwipe = event.touches.length === 1 && !isZoomedIn;
+    startX = event.changedTouches[0].clientX;
+  });
+  lightbox?.addEventListener("touchend", (event) => {
+    const distance = event.changedTouches[0].clientX - startX;
+    if (!canSwipe || Math.abs(distance) < 50) return;
+    showPhoto(distance < 0 ? current + 1 : current - 1);
+  });
 </script>
 
 <style>
