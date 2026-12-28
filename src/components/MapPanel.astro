@@ -9,50 +9,67 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 ---
 
-<div class="map">
-  <Picture
-    src={area}
-    alt={t("contact.map.pictureAlt", { street: shop.street })}
-    formats={["avif", "webp"]}
-    class="picture"
-  />
-  <MapPin class="pin" aria-hidden="true" />
-  <button class="show" type="button">
-    {t("contact.map.show")}
-  </button>
-  <a class="credit" href="https://www.openstreetmap.org/copyright">
-    {t("contact.map.credit")}
-  </a>
-  <template>
-    <iframe
-      class="frame"
-      src={shop.mapEmbedHref[lang]}
-      title={t("contact.map.title", { name: shop.name })}
-      allowfullscreen
-      referrerpolicy="strict-origin-when-cross-origin"
-    ></iframe>
-  </template>
+<div class="map-panel">
+  <div class="map">
+    <Picture
+      src={area}
+      alt={t("contact.map.pictureAlt", { street: shop.street })}
+      formats={["avif", "webp"]}
+      class="picture"
+    />
+    <MapPin class="pin" aria-hidden="true" />
+    <button class="show" type="button" aria-describedby="map-cookies">
+      {t("contact.map.show")}
+    </button>
+    <a class="credit" href="https://www.openstreetmap.org/copyright">
+      {t("contact.map.credit")}
+    </a>
+    <template>
+      <iframe
+        class="frame"
+        src={shop.mapEmbedHref[lang]}
+        title={t("contact.map.title", { name: shop.name })}
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </template>
+  </div>
+  <p class="cookies" id="map-cookies">
+    {t("contact.map.cookies")}{" "}
+    <a class="privacy" href={`https://policies.google.com/privacy?hl=${lang}`}>
+      {t("contact.map.privacy")}
+    </a>
+  </p>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLElement>(".map").forEach((map) => {
-    const template = map.querySelector("template");
+  document.querySelectorAll<HTMLElement>(".map-panel").forEach((panel) => {
+    const map = panel.querySelector<HTMLElement>(".map");
+    const template = panel.querySelector("template");
 
     function showMap() {
-      if (!template) return;
+      if (!map || !template) return;
       map.replaceChildren(template.content.cloneNode(true));
       map.querySelector("iframe")?.focus();
+      panel.querySelector(".cookies")?.remove();
     }
 
-    map.querySelector(".show")?.addEventListener("click", showMap);
-    map.querySelector(".picture")?.addEventListener("click", showMap);
+    panel.querySelector(".show")?.addEventListener("click", showMap);
+    panel.querySelector(".picture")?.addEventListener("click", showMap);
   });
 </script>
 
 <style>
+  .map-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: inherit;
+  }
+
   .map {
     position: relative;
-    height: 100%;
+    flex: 1;
     min-height: inherit;
     overflow: hidden;
     border-radius: 16px;
@@ -116,6 +133,24 @@ const t = useTranslations(lang);
 
   .credit:hover {
     text-decoration: underline;
+  }
+
+  .cookies {
+    margin-top: 0.625rem;
+    color: var(--color-muted-soft);
+    font-size: var(--text-small);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .privacy {
+    color: var(--color-green);
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  .privacy:hover {
+    color: var(--color-green-dark);
   }
 
   .frame {

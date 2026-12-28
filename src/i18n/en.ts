@@ -26,6 +26,9 @@ export const en: Dictionary = {
   "contact.visit.welcome": "We look forward to seeing you!",
   "contact.visit.doorAlt": "Front door of the flower shop",
   "contact.map.show": "Show Google map",
+  "contact.map.cookies":
+    "Google may save cookies, including for statistics and advertising.",
+  "contact.map.privacy": "Google Privacy Policy",
   "contact.map.title": "Map: {name}",
   "contact.map.pictureAlt":
     "Map of the area with the flower shop marked, {street}",

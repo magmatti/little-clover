@@ -26,6 +26,9 @@ export const pl = {
   "contact.visit.welcome": "Zapraszamy!",
   "contact.visit.doorAlt": "Drzwi wejściowe do kwiaciarni",
   "contact.map.show": "Pokaż mapę Google",
+  "contact.map.cookies":
+    "Google może zapisać pliki cookies, m.in. do statystyk i reklam.",
+  "contact.map.privacy": "Polityka prywatności Google",
   "contact.map.title": "Mapa: {name}",
   "contact.map.pictureAlt": "Mapa okolicy z zaznaczoną kwiaciarnią, {street}",
   "contact.map.credit": "© OpenStreetMap",
