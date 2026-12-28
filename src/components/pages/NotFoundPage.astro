@@ -12,8 +12,8 @@ const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
 const links = [
-  { href: getPageUrl("services", lang), label: t("nav.services") },
   { href: getPageUrl("gallery", lang), label: t("nav.gallery") },
+  { href: getPageUrl("services", lang), label: t("nav.services") },
   { href: getPageUrl("contact", lang), label: t("nav.contact") },
 ];
 ---

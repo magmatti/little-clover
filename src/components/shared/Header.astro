@@ -17,7 +17,7 @@ const { page } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
 
-const pages = ["home", "services", "gallery", "contact"] as const;
+const pages = ["home", "gallery", "services", "contact"] as const;
 const links = pages.map((key) => ({
   href: getPageUrl(key, lang),
   label: t(`nav.${key}`),
