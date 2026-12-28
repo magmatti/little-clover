@@ -124,10 +124,6 @@ const links = [
     font-weight: 600;
   }
 
-  .page-link:hover {
-    color: var(--color-green-dark);
-  }
-
   .arrow {
     font-family: var(--font-arrow);
   }
@@ -203,6 +199,13 @@ const links = [
     .photo-image {
       aspect-ratio: 5 / 4;
       border-radius: 16px;
+    }
+  }
+
+  @media (hover: hover) {
+    .page-link:hover {
+      color: var(--color-green-dark);
+      text-decoration-thickness: 2px;
     }
   }
 </style>

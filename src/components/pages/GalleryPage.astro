@@ -191,4 +191,12 @@ const filters = [{ category: "all", title: t("gallery.all") }, ...groups];
       gap: 1rem;
     }
   }
+
+  @media (hover: hover) {
+    .filter[aria-pressed="false"]:hover {
+      border-color: var(--color-green-dark);
+      background-color: var(--color-green-pale);
+      color: var(--color-green-dark);
+    }
+  }
 </style>

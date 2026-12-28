@@ -100,4 +100,11 @@ const t = useTranslations(getLang(Astro.currentLocale));
     height: 1rem;
     stroke-width: 1.8;
   }
+
+  @media (hover: hover) {
+    .copy-button:hover {
+      background-color: var(--color-green-pale);
+      color: var(--color-green-dark);
+    }
+  }
 </style>

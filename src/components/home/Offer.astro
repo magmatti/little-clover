@@ -118,10 +118,6 @@ const cards = [
     font-weight: 600;
   }
 
-  .card:hover .see {
-    color: var(--color-green-dark);
-  }
-
   .arrow {
     font-family: var(--font-arrow);
   }
@@ -144,6 +140,16 @@ const cards = [
 
     .picture {
       aspect-ratio: 4 / 5;
+    }
+  }
+
+  @media (hover: hover) {
+    .card:hover .card-title {
+      color: var(--color-green);
+    }
+
+    .card:hover .see {
+      color: var(--color-green-dark);
     }
   }
 </style>

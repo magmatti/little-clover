@@ -239,11 +239,6 @@ const accountDigits = shop.bank.account.replaceAll(" ", "");
     text-decoration: underline;
   }
 
-  .street:hover,
-  .detail-link:hover {
-    color: var(--color-green-dark);
-  }
-
   .door {
     width: 100%;
     aspect-ratio: 4 / 3;
@@ -434,6 +429,14 @@ const accountDigits = shop.bank.account.replaceAll(" ", "");
     .iban-number {
       display: inline;
       font-variant-numeric: normal;
+    }
+  }
+
+  @media (hover: hover) {
+    .street:hover,
+    .detail-link:hover {
+      color: var(--color-green-dark);
+      text-decoration-thickness: 2px;
     }
   }
 </style>

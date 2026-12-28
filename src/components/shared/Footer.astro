@@ -182,4 +182,12 @@ const t = useTranslations(getLang(Astro.currentLocale));
       padding: 1.25rem 2.5rem 1.75rem;
     }
   }
+
+  @media (hover: hover) {
+    .address:hover,
+    .contact:hover {
+      color: var(--color-footer-muted);
+      text-decoration-thickness: 2px;
+    }
+  }
 </style>

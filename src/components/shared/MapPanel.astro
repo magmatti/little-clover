@@ -133,10 +133,6 @@ const t = useTranslations(lang);
     font-size: var(--text-label);
   }
 
-  .credit:hover {
-    text-decoration: underline;
-  }
-
   .cookies {
     margin-top: 0.625rem;
     color: var(--color-muted-soft);
@@ -151,15 +147,26 @@ const t = useTranslations(lang);
     white-space: nowrap;
   }
 
-  .privacy:hover {
-    color: var(--color-green-dark);
-  }
-
   .frame {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     border: none;
+  }
+
+  @media (hover: hover) {
+    .show:hover {
+      background-color: var(--color-green-dark);
+    }
+
+    .credit:hover {
+      text-decoration: underline;
+    }
+
+    .privacy:hover {
+      color: var(--color-green-dark);
+      text-decoration-thickness: 2px;
+    }
   }
 </style>

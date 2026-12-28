@@ -126,4 +126,14 @@ const CurrentFlag = flags[current];
       transition: none;
     }
   }
+
+  @media (hover: hover) {
+    .compact:hover {
+      color: var(--color-green-dark);
+    }
+
+    .option:not([aria-current]):hover {
+      color: var(--color-green);
+    }
+  }
 </style>

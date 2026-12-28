@@ -28,10 +28,6 @@ const { size = "regular", class: className, ...attrs } = Astro.props;
     font-weight: 600;
   }
 
-  .arrow-link:hover {
-    color: var(--color-green-dark);
-  }
-
   .arrow-link.small {
     font-size: var(--text-caption);
   }
@@ -53,6 +49,16 @@ const { size = "regular", class: className, ...attrs } = Astro.props;
       position: absolute;
       inset: -0.625rem 0;
       content: "";
+    }
+  }
+
+  @media (hover: hover) {
+    .arrow-link:hover {
+      color: var(--color-green-dark);
+    }
+
+    .arrow-link:hover .text {
+      text-decoration-thickness: 2px;
     }
   }
 </style>

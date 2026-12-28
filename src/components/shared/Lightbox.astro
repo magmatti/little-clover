@@ -210,6 +210,13 @@ const t = useTranslations(getLang(Astro.currentLocale));
       right: 1.25rem;
     }
   }
+
+  @media (hover: hover) {
+    .round:hover {
+      background-color: var(--color-green);
+      color: white;
+    }
+  }
 </style>
 
 <style is:global>
