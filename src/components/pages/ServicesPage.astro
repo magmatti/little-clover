@@ -2,7 +2,6 @@
 import { Picture } from "astro:assets";
 import Flower from "../../assets/icons/flower_2.svg";
 import Heart from "../../assets/icons/heart.svg";
-import Phone from "../../assets/icons/phone.svg";
 import Ribbon from "../../assets/icons/ribbon.svg";
 import Truck from "../../assets/icons/truck.svg";
 import flowerboxes from "../../assets/photos/bouquets/two_white_flowerboxes.jpg";
@@ -10,7 +9,6 @@ import interior from "../../assets/photos/shop/interior.jpg";
 import { shop } from "../../data/shop";
 import { getLang, useTranslations } from "../../i18n/utils";
 import Page from "../../layouts/Page.astro";
-import Button from "../Button.astro";
 import CallBand from "../CallBand.astro";
 import PageHero from "../PageHero.astro";
 
@@ -60,12 +58,6 @@ const services = [
     <div class="intro-text">
       <h2 class="intro-title">{t("services.intro.title")}</h2>
       <p class="intro-lead">{t("services.intro.text")}</p>
-      <div class="intro-call">
-        <Button href={shop.phoneHref}>
-          <Phone class="phone-icon" aria-hidden="true" />
-          {t("action.call")}
-        </Button>
-      </div>
     </div>
     <div class="intro-photo">
       <Picture
