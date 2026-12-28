@@ -3,6 +3,7 @@ export const pl = {
   "action.callNumber": "Zadzwoń: {phone}",
   "action.copied": "Skopiowano!",
   "action.copy": "Kopiuj",
+  "action.copyFailed": "Kopiowanie nie powiodło się. Skopiuj ręcznie.",
   "action.goHome": "Wróć na stronę główną",
   "action.whatsapp": "Napisz na WhatsApp",
   "common.bouquets": "Bukiety i kompozycje",

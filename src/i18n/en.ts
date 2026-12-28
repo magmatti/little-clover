@@ -5,6 +5,7 @@ export const en: Dictionary = {
   "action.callNumber": "Call: {phone}",
   "action.copied": "Copied!",
   "action.copy": "Copy",
+  "action.copyFailed": "Copying failed. Please copy manually.",
   "action.goHome": "Back to the home page",
   "action.whatsapp": "Message us on WhatsApp",
   "common.bouquets": "Bouquets and arrangements",

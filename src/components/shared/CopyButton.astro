@@ -19,40 +19,58 @@ const t = useTranslations(getLang(Astro.currentLocale));
   data-text={text}
   data-label={label}
   data-copied-label={copiedLabel}
+  data-failed-label={t("action.copyFailed")}
 >
   <Copy class="icon" aria-hidden="true" />
   <span class="before">{t("action.copy")}</span>
   <span class="after" hidden>
     {t("action.copied")}
   </span>
+  <span class="failed" hidden>
+    {t("action.copyFailed")}
+  </span>
 </button>
 
 <script>
-  const copiedTime = 2000;
+  const messageTime = 2000;
+
+  type State = "before" | "after" | "failed";
 
   document
     .querySelectorAll<HTMLButtonElement>(".copy-button")
     .forEach((button) => {
       const before = button.querySelector<HTMLElement>(".before");
       const after = button.querySelector<HTMLElement>(".after");
-      const { text = "", label = "", copiedLabel = "" } = button.dataset;
+      const failed = button.querySelector<HTMLElement>(".failed");
+      const {
+        text = "",
+        label = "",
+        copiedLabel = "",
+        failedLabel = "",
+      } = button.dataset;
+      const labels = {
+        before: label,
+        after: copiedLabel,
+        failed: failedLabel,
+      };
       let resetTimer: number | undefined;
 
-      function showCopied(copied: boolean) {
-        if (before) before.hidden = copied;
-        if (after) after.hidden = !copied;
-        button.setAttribute("aria-label", copied ? copiedLabel : label);
+      function showState(state: State) {
+        if (before) before.hidden = state !== "before";
+        if (after) after.hidden = state !== "after";
+        if (failed) failed.hidden = state !== "failed";
+        button.setAttribute("aria-label", labels[state]);
       }
 
       button.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(text);
+          showState("after");
         } catch {
-          return;
+          showState("failed");
         }
-        showCopied(true);
         window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(() => showCopied(false), copiedTime);
+        resetTimer = window.setTimeout(() => showState("before"), messageTime);
       });
     });
 </script>
