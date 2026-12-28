@@ -1,0 +1,58 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  size?: "regular" | "small";
+}
+
+const { size = "regular", class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={["arrow-link", size, className]} {...attrs}>
+  <span class="text">
+    <slot />{" "}
+    <span class="arrow" aria-hidden="true">
+      →
+    </span>
+  </span>
+</a>
+
+<style>
+  .arrow-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-green);
+    font-size: var(--text-note);
+    font-weight: 600;
+  }
+
+  .arrow-link:hover {
+    color: var(--color-green-dark);
+  }
+
+  .arrow-link.small {
+    font-size: var(--text-caption);
+  }
+
+  .text {
+    text-decoration: underline;
+  }
+
+  .arrow {
+    font-family: var(--font-arrow);
+  }
+
+  @media (min-width: 48rem) {
+    .arrow-link {
+      min-height: 0;
+    }
+
+    .arrow-link::before {
+      position: absolute;
+      inset: -0.625rem 0;
+      content: "";
+    }
+  }
+</style>

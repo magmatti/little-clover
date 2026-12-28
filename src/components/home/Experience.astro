@@ -1,0 +1,104 @@
+---
+import { Picture } from "astro:assets";
+import interior from "../../assets/photos/shop/interior.jpg";
+import { shop } from "../../data/shop";
+import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
+import ArrowLink from "../ArrowLink.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section class="experience">
+  <div class="photo">
+    <Picture
+      src={interior}
+      alt={t("common.interiorAlt")}
+      formats={["avif", "webp"]}
+      layout="full-width"
+      sizes="(min-width: 1280px) 528px, (min-width: 1024px) 42vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+      class="picture"
+    />
+  </div>
+  <div class="story">
+    <p class="number">{t("home.experience.number")}</p>
+    <p class="years">{t("home.experience.years")}</p>
+    <h2 class="title">{t("home.experience.title")}</h2>
+    <p class="text">{t("home.experience.text", { street: shop.street })}</p>
+    <ArrowLink href={getPageUrl("services", lang)}>
+      {t("home.experience.link")}
+    </ArrowLink>
+  </div>
+</section>
+
+<style>
+  .experience {
+    display: grid;
+    gap: 2rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .picture {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .number {
+    color: var(--color-green);
+    font-family: var(--font-display);
+    font-size: var(--text-big-number);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .years {
+    margin: 0.625rem 0 1.25rem;
+    color: var(--color-muted-soft);
+    font-size: var(--text-intro);
+  }
+
+  .title {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-statement);
+    line-height: 1.25;
+  }
+
+  .text {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .experience {
+      gap: 4rem;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+    }
+
+    .picture {
+      border-radius: 16px;
+    }
+
+    .years {
+      margin: 1.125rem 0 1.75rem;
+    }
+
+    .title {
+      line-height: 1.2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .experience {
+      grid-template-columns: minmax(0, 528fr) minmax(0, 608fr);
+      align-items: center;
+    }
+
+    .picture {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

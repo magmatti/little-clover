@@ -1,0 +1,110 @@
+---
+import peach from "../../assets/photos/bouquets/peach_roses.jpg";
+import waxflower from "../../assets/photos/bouquets/pink_waxflower.jpg";
+import redBox from "../../assets/photos/bouquets/red_flowerbox.jpg";
+import salmon from "../../assets/photos/bouquets/salmon_roses_vase.jpg";
+import whiteBox from "../../assets/photos/bouquets/white_flowerbox.jpg";
+import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
+import ArrowLink from "../ArrowLink.astro";
+import Lightbox from "../Lightbox.astro";
+import PhotoButton from "../PhotoButton.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const photos = [
+  { image: whiteBox, alt: t("home.workshop.whiteBoxAlt") },
+  { image: peach, alt: t("home.workshop.peachAlt") },
+  { image: salmon, alt: t("home.workshop.salmonAlt") },
+  { image: waxflower, alt: t("home.workshop.waxflowerAlt") },
+  { image: redBox, alt: t("home.workshop.redBoxAlt") },
+];
+---
+
+<section class="workshop">
+  <div class="heading">
+    <h2 class="title">{t("home.workshop.title")}</h2>
+    <ArrowLink href={getPageUrl("gallery", lang)} size="small">
+      {t("home.workshop.link")}
+    </ArrowLink>
+  </div>
+  <ul class="photos">
+    {photos.map(({ image, alt }, index) => (
+      <li class="item">
+        <PhotoButton
+          image={image}
+          alt={alt}
+          sizes={`(min-width: 1280px) 227px, (min-width: 768px) 18vw, ${index === 0 ? "calc(100vw - 40px)" : "calc(50vw - 26px)"}`}
+          class="photo"
+        />
+      </li>
+    ))}
+  </ul>
+  <Lightbox />
+</section>
+
+<style>
+  .workshop {
+    padding: 3rem 1.25rem 0;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .title {
+    font-size: var(--text-workshop-title);
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+  }
+
+  .photo {
+    aspect-ratio: 3 / 4;
+  }
+
+  .item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .item:first-child .photo {
+    --photo-position: 50% 35%;
+
+    aspect-ratio: 3 / 2;
+  }
+
+  @media (min-width: 48rem) {
+    .workshop {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem 0;
+    }
+
+    .heading {
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .photos {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .item:first-child {
+      grid-column: auto;
+    }
+
+    .item:first-child .photo {
+      aspect-ratio: 3 / 4;
+    }
+  }
+</style>

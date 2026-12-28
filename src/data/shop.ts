@@ -1,6 +1,7 @@
 export const shop = {
   name: "Kwiaciarnia Koniczynka",
   shortName: "Koniczynka",
+  displayName: "Kwiaciarnia „Koniczynka”",
   legalName: "Kwiaciarnia „Koniczynka” Małgorzata Wójtowicz",
   phone: "606 719 452",
   phoneInternational: "+48 606 719 452",
@@ -16,6 +17,9 @@ export const shop = {
     pl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2585.4720402349635!2d19.931841!3d49.607704899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47160b7c93d27c29%3A0xd63ef4f9bd7ae2bf!2sKwiaciarnia%20%22Koniczynka%22%20Ma%C5%82gorzata%20W%C3%B3jtowicz!5e0!3m2!1spl!2spl!4v1798417869449!5m2!1spl!2spl",
     en: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2585.4720402349635!2d19.931841!3d49.607704899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47160b7c93d27c29%3A0xd63ef4f9bd7ae2bf!2sKwiaciarnia%20%22Koniczynka%22%20Ma%C5%82gorzata%20W%C3%B3jtowicz!5e0!3m2!1sen!2spl!4v1798417911324!5m2!1sen!2spl",
   },
+  rating: 4.6,
+  ratingMax: 5,
+  ratingDate: new Date("2026-12-28"),
   hours: {
     weekdays: "8:00–17:00",
     saturday: "8:00–16:00",

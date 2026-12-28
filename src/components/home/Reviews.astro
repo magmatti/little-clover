@@ -1,0 +1,128 @@
+---
+import { shop } from "../../data/shop";
+import {
+  formatDate,
+  formatNumber,
+  getLang,
+  useTranslations,
+} from "../../i18n/utils";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section class="reviews">
+  <h2 class="title">{t("home.reviews.title")}</h2>
+  <div class="content">
+    <div class="rating">
+      <p class="score">
+        <strong class="number">{formatNumber(shop.rating, lang)}</strong>
+        <span class="out-of">
+          {t("home.reviews.outOf", { max: shop.ratingMax })}
+        </span>
+      </p>
+      <p class="average">{t("home.reviews.average")}</p>
+      <p class="date">
+        {t("home.reviews.date", { date: formatDate(shop.ratingDate, lang) })}
+      </p>
+    </div>
+    <a class="google" href={shop.mapsHref}>
+      <img
+        src="/brand/google/google_g_full_color.png"
+        alt=""
+        width="54"
+        height="54"
+        loading="lazy"
+        class="google-icon"
+      />
+      {t("home.reviews.link")}
+    </a>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    padding: 3.5rem 1.25rem;
+    background-color: var(--color-sand);
+  }
+
+  .title {
+    margin-bottom: 1rem;
+    font-size: var(--text-section-title);
+    line-height: 1.15;
+  }
+
+  .content {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: var(--color-muted);
+  }
+
+  .number {
+    color: var(--color-green);
+    font-family: var(--font-display);
+    font-size: var(--text-rating);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .out-of {
+    font-size: var(--text-lead);
+  }
+
+  .average {
+    margin-top: 0.75rem;
+  }
+
+  .date {
+    margin-top: 0.125rem;
+    color: var(--color-muted-soft);
+    font-size: var(--text-small);
+  }
+
+  .google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 60px;
+    padding: 0 28px 0 24px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background-color: white;
+    color: var(--color-green);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .google-icon {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+  }
+
+  @media (min-width: 48rem) {
+    .reviews {
+      padding: 4.5rem 2.5rem;
+    }
+
+    .title {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem 3.5rem;
+    }
+  }
+</style>

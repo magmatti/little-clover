@@ -4,10 +4,15 @@ import { shop } from "../data/shop";
 import { getLang, useTranslations } from "../i18n/utils";
 import Button from "./Button.astro";
 
+interface Props {
+  stacked?: boolean;
+}
+
+const { stacked = false } = Astro.props;
 const t = useTranslations(getLang(Astro.currentLocale));
 ---
 
-<div class="buttons">
+<div class:list={["buttons", { stacked }]}>
   <Button href={shop.phoneHref}>
     <Phone class="phone-icon" aria-hidden="true" />
     {t("action.callNumber", { phone: shop.phone })}
@@ -46,7 +51,14 @@ const t = useTranslations(getLang(Astro.currentLocale));
 
   @media (min-width: 48rem) {
     .buttons {
-      flex-flow: row wrap;
+      display: grid;
+      grid-auto-columns: 1fr;
+      grid-auto-flow: column;
+      width: max-content;
+    }
+
+    .buttons.stacked {
+      grid-auto-flow: row;
     }
   }
 </style>

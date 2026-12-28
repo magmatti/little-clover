@@ -1,0 +1,149 @@
+---
+import { Picture } from "astro:assets";
+import flowerbox from "../../assets/photos/bouquets/pink_flowerbox.jpg";
+import wreath from "../../assets/photos/funerals/wreath_white_roses.jpg";
+import altar from "../../assets/photos/weddings/altar_white_flowers.webp";
+import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
+import ArrowLink from "../ArrowLink.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const galleryHref = getPageUrl("gallery", lang);
+
+const cards = [
+  {
+    title: t("home.offer.bouquets"),
+    image: flowerbox,
+    alt: t("home.offer.bouquetsAlt"),
+    position: "50% 40%",
+  },
+  {
+    title: t("home.offer.wedding"),
+    image: altar,
+    alt: t("home.offer.weddingAlt"),
+    position: "50% 90%",
+  },
+  {
+    title: t("home.offer.funeral"),
+    image: wreath,
+    alt: t("home.offer.funeralAlt"),
+    position: "50% 45%",
+  },
+];
+---
+
+<section class="offer">
+  <div class="content">
+    <div class="heading">
+      <h2 class="title">{t("home.offer.title")}</h2>
+      <ArrowLink href={galleryHref} size="small">
+        {t("home.offer.link")}
+      </ArrowLink>
+    </div>
+    <div class="cards">
+      {cards.map(({ title, image, alt, position }) => (
+        <a class="card" href={galleryHref}>
+          <Picture
+            src={image}
+            alt={alt}
+            formats={["avif", "webp"]}
+            layout="full-width"
+            sizes="(min-width: 1280px) 381px, (min-width: 768px) 30vw, calc(100vw - 40px)"
+            class="picture"
+            style={`object-position: ${position}`}
+          />
+          <h3 class="card-title">{title}</h3>
+          <span class="see">
+            {t("home.offer.see")}{" "}
+            <span class="arrow" aria-hidden="true">
+              →
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer {
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background-color: white;
+  }
+
+  .content {
+    padding: 3rem 1.25rem;
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .title {
+    font-size: var(--text-section-title);
+    line-height: 1.15;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .card {
+    text-align: center;
+  }
+
+  .picture {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .card-title {
+    margin: 1rem 0 0.5rem;
+    font-size: var(--text-offer-title);
+    font-weight: 600;
+  }
+
+  .see {
+    color: var(--color-green);
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+
+  .card:hover .see {
+    color: var(--color-green-dark);
+  }
+
+  .arrow {
+    font-family: var(--font-arrow);
+  }
+
+  @media (min-width: 48rem) {
+    .content {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem;
+    }
+
+    .heading {
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .picture {
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

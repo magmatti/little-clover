@@ -2,6 +2,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import type { TranslationKey } from "./pl";
 import {
   defaultLang,
+  formatLocales,
   languages,
   routes,
   ui,
@@ -26,4 +27,15 @@ export function useTranslations(lang: Lang) {
 
 export function getPageUrl(page: PageKey, lang: Lang): string {
   return getRelativeLocaleUrl(lang, routes[page][lang]);
+}
+
+export function formatDate(date: Date, lang: Lang): string {
+  return new Intl.DateTimeFormat(formatLocales[lang], {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+export function formatNumber(value: number, lang: Lang): string {
+  return new Intl.NumberFormat(formatLocales[lang]).format(value);
 }

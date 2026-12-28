@@ -7,6 +7,8 @@ export const langs = Object.keys(languages) as Lang[];
 
 export const defaultLang: Lang = "pl";
 
+export const formatLocales: Record<Lang, string> = { pl: "pl-PL", en: "en-GB" };
+
 export const ui: Record<Lang, Dictionary> = { pl, en };
 
 export const routes = {

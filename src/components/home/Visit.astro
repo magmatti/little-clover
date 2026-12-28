@@ -1,0 +1,120 @@
+---
+import { Picture } from "astro:assets";
+import entrance from "../../assets/photos/shop/entrance.jpg";
+import { shop } from "../../data/shop";
+import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
+import ArrowLink from "../ArrowLink.astro";
+import ContactLinks from "../ContactLinks.astro";
+import MapPanel from "../MapPanel.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+---
+
+<section class="visit">
+  <div class="details">
+    <h2 class="title">{t("contact.visit.title")}</h2>
+    <p class="name">{shop.displayName}</p>
+    <p class="address">
+      {shop.street}
+      <br />
+      {shop.city}
+    </p>
+    <div class="links">
+      <ContactLinks />
+    </div>
+    <div class="contact">
+      <ArrowLink href={getPageUrl("contact", lang)}>
+        {t("home.visit.link")}
+      </ArrowLink>
+    </div>
+    <Picture
+      src={entrance}
+      alt={t("common.entranceAlt")}
+      formats={["avif", "webp"]}
+      layout="full-width"
+      sizes="(min-width: 768px) 360px, calc(100vw - 40px)"
+      class="picture"
+    />
+  </div>
+  <div class="map">
+    <MapPanel />
+  </div>
+</section>
+
+<style>
+  .visit {
+    display: grid;
+    gap: 2rem;
+    padding: 3.5rem 1.25rem;
+  }
+
+  .title {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-visit-title);
+  }
+
+  .name {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .address {
+    margin-bottom: 1.25rem;
+    color: var(--color-muted);
+  }
+
+  .links {
+    margin-bottom: 1rem;
+  }
+
+  .contact {
+    margin-bottom: 1.5rem;
+  }
+
+  .picture {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+
+  .map {
+    min-height: 16.25rem;
+  }
+
+  @media (min-width: 48rem) {
+    .visit {
+      gap: 3rem;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 6rem 2.5rem;
+    }
+
+    .title {
+      margin-bottom: 1.5rem;
+    }
+
+    .links {
+      margin-bottom: 1.625rem;
+    }
+
+    .contact {
+      margin-bottom: 2.125rem;
+    }
+
+    .picture {
+      max-width: 22.5rem;
+    }
+
+    .map {
+      min-height: 27.5rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .visit {
+      grid-template-columns: minmax(0, 496fr) minmax(0, 656fr);
+    }
+  }
+</style>
