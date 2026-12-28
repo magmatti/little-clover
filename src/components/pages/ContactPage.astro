@@ -1,0 +1,435 @@
+---
+import { Picture } from "astro:assets";
+import Mail from "../../assets/icons/mail.svg";
+import MapPin from "../../assets/icons/map_pin.svg";
+import Phone from "../../assets/icons/phone.svg";
+import door from "../../assets/photos/shop/door.jpg";
+import entrance from "../../assets/photos/shop/entrance_wide.jpg";
+import { shop } from "../../data/shop";
+import { getLang, useTranslations } from "../../i18n/utils";
+import Page from "../../layouts/Page.astro";
+import ContactLinks from "../ContactLinks.astro";
+import CopyButton from "../CopyButton.astro";
+import MapPanel from "../MapPanel.astro";
+import PageHero from "../PageHero.astro";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+
+const [beforeStreet, afterStreet] = t("contact.visit.address").split(
+  "{street}",
+);
+const recipientDetails = `${shop.bank.recipient}, ${shop.street}, ${shop.city}`;
+const accountDigits = shop.bank.account.replaceAll(" ", "");
+---
+
+<Page
+  title={t("contact.pageTitle", { name: shop.name })}
+  description={t("contact.description", { name: shop.name })}
+  page="contact"
+>
+  <PageHero
+    title={t("nav.contact")}
+    image={entrance}
+    alt={t("contact.heroAlt")}
+  />
+
+  <section class="hours">
+    <div class="orders">
+      <h2 class="hours-title">{t("contact.hours.title")}</h2>
+      <p class="orders-text">{t("contact.hours.orders")}</p>
+      <ContactLinks showEmail={false} />
+    </div>
+    <dl class="hours-card">
+      <div class="day">
+        <dt>{t("contact.hours.weekdays")}</dt>
+        <dd class="time">{shop.hours.weekdays}</dd>
+      </div>
+      <div class="day">
+        <dt>{t("contact.hours.saturday")}</dt>
+        <dd class="time">{shop.hours.saturday}</dd>
+      </div>
+      <div class="day">
+        <dt>{t("contact.hours.sunday")}</dt>
+        <dd class="closed">{t("contact.hours.closed")}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="visit">
+    <div class="visit-text">
+      <h2 class="visit-title">{t("contact.visit.title")}</h2>
+      <p class="visit-address">
+        {beforeStreet}
+        <a class="street" href={shop.mapsHref}>
+          {shop.street}
+        </a>
+        {afterStreet}
+      </p>
+      <p class="visit-welcome">{t("contact.visit.welcome")}</p>
+      <Picture
+        src={door}
+        alt={t("contact.visit.doorAlt")}
+        formats={["avif", "webp"]}
+        layout="full-width"
+        sizes="(min-width: 768px) 420px, calc(100vw - 40px)"
+        class="door"
+      />
+    </div>
+    <div class="visit-map">
+      <MapPanel />
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="info-cards">
+      <div class="info-card">
+        <h2 class="info-title">{t("contact.details.title")}</h2>
+        <p class="strong">{shop.legalName}</p>
+        <ul class="details">
+          <li class="detail">
+            <span class="circle">
+              <MapPin class="icon" aria-hidden="true" />
+            </span>
+            <a class="detail-link" href={shop.mapsHref}>
+              <span>
+                {shop.street}, <span class="one-line">{shop.city}</span>
+              </span>
+            </a>
+          </li>
+          <li class="detail">
+            <span class="circle">
+              <Phone class="icon" aria-hidden="true" />
+            </span>
+            <a class="detail-link" href={shop.phoneHref}>
+              {shop.phoneInternational}
+            </a>
+          </li>
+          <li class="detail">
+            <span class="circle">
+              <Mail class="icon" aria-hidden="true" />
+            </span>
+            <a class="detail-link" href={shop.emailHref}>
+              {shop.email}
+            </a>
+          </li>
+        </ul>
+        <p class="number">{t("contact.details.nip", { number: shop.nip })}</p>
+        <p class="number">
+          {t("contact.details.regon", { number: shop.regon })}
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2 class="info-title">{t("contact.transfer.title")}</h2>
+        <p class="recipient-label">{t("contact.transfer.recipient")}</p>
+        <p class="strong">
+          {shop.bank.recipient}{" "}
+          <CopyButton
+            text={recipientDetails}
+            label={t("contact.transfer.copyRecipient")}
+            copiedLabel={t("contact.transfer.copiedRecipient")}
+          />
+        </p>
+        <p class="recipient-address">
+          {shop.street}, <span class="one-line">{shop.city}</span>
+        </p>
+        <p class="bank">
+          {t("contact.transfer.bank", { name: shop.bank.name })}
+        </p>
+        <p>{t("contact.transfer.account")}</p>
+        <p class="account">
+          <span class="one-line">{shop.bank.account}</span>{" "}
+          <CopyButton
+            text={accountDigits}
+            label={t("contact.transfer.copyAccount")}
+            copiedLabel={t("contact.transfer.copiedAccount")}
+          />
+        </p>
+        <p class="iban">
+          {t("contact.transfer.iban")}{" "}
+          <span class="iban-number">{shop.bank.iban}</span>
+        </p>
+        <p class="number">
+          {t("contact.transfer.swift", { code: shop.bank.swift })}
+        </p>
+      </div>
+    </div>
+  </section>
+</Page>
+
+<style>
+  .hours {
+    display: grid;
+    gap: 2rem;
+    padding: 3rem 1.25rem;
+  }
+
+  .hours-title {
+    margin-bottom: 1rem;
+    font-size: var(--text-section-title);
+    line-height: 1.15;
+  }
+
+  .orders-text {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted-strong);
+    font-size: var(--text-intro);
+  }
+
+  .hours-card {
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    background-color: white;
+    font-size: var(--text-paragraph);
+  }
+
+  .day {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 0;
+  }
+
+  .day + .day {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .time {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .closed {
+    color: var(--color-muted-soft);
+  }
+
+  .visit {
+    display: grid;
+    gap: 2rem;
+    padding: 0 1.25rem 3.5rem;
+  }
+
+  .visit-title {
+    margin-bottom: 1rem;
+    font-size: var(--text-visit-title);
+  }
+
+  .visit-address,
+  .visit-welcome {
+    color: var(--color-muted-strong);
+    font-size: var(--text-intro);
+  }
+
+  .visit-address {
+    margin-bottom: 0.5rem;
+  }
+
+  .visit-welcome {
+    margin-bottom: 1.75rem;
+  }
+
+  .street {
+    color: var(--color-green);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .street:hover,
+  .detail-link:hover {
+    color: var(--color-green-dark);
+  }
+
+  .door {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: 50% 73%;
+  }
+
+  .visit-map {
+    min-height: 16.25rem;
+  }
+
+  .info {
+    background-color: var(--color-sand);
+  }
+
+  .info-cards {
+    display: grid;
+    gap: 1.5rem;
+    padding: 3rem 1.25rem;
+  }
+
+  .info-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: white;
+  }
+
+  .info-title {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-info-title);
+  }
+
+  .strong {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .details {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0 1.5rem;
+    list-style: none;
+  }
+
+  .detail {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .circle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background-color: var(--color-green-pale);
+    color: var(--color-green);
+  }
+
+  .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .detail-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-green);
+    text-decoration: underline;
+  }
+
+  .one-line {
+    white-space: nowrap;
+  }
+
+  .number {
+    color: var(--color-muted);
+  }
+
+  .number + .number {
+    margin-top: 0.25rem;
+  }
+
+  .recipient-label {
+    margin-bottom: 0.125rem;
+    color: var(--color-muted-soft);
+    font-size: var(--text-caption);
+  }
+
+  .recipient-address {
+    margin-bottom: 1.25rem;
+  }
+
+  .bank {
+    margin-bottom: 0.75rem;
+  }
+
+  .account {
+    margin: 0.125rem 0 0.75rem;
+    font-size: var(--text-account);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .iban {
+    margin-bottom: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .iban-number {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: var(--text-account);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .hours,
+    .visit {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      max-width: 80rem;
+      margin: 0 auto;
+    }
+
+    .hours {
+      align-items: flex-start;
+      padding: 5.5rem 2.5rem;
+    }
+
+    .orders,
+    .hours-card {
+      flex: 1 1 26.25rem;
+      min-width: 0;
+    }
+
+    .hours-card {
+      padding: 2.5rem;
+    }
+
+    .visit {
+      padding: 0 2.5rem 6rem;
+    }
+
+    .visit-text {
+      flex: 1 1 22.5rem;
+      min-width: 0;
+    }
+
+    .door {
+      max-width: 26.25rem;
+    }
+
+    .visit-map {
+      flex: 1 1 32.5rem;
+      min-width: 0;
+      min-height: 28.75rem;
+    }
+
+    .info-cards {
+      grid-template-columns: repeat(auto-fit, minmax(26.25rem, 1fr));
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem;
+    }
+
+    .info-card {
+      padding: 2.5rem;
+    }
+
+    .detail-link {
+      min-height: 2.25rem;
+    }
+
+    .iban {
+      margin-bottom: 0.25rem;
+    }
+
+    .iban-number {
+      display: inline;
+      font-variant-numeric: normal;
+    }
+  }
+</style>

@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { title, image, alt, widePosition = "center" } = Astro.props;
+const phoneZoom = Math.max(1, image.width / image.height / (3 / 2));
 ---
 
 <section class="hero" style={`--wide-position: ${widePosition}`}>
@@ -19,7 +20,7 @@ const { title, image, alt, widePosition = "center" } = Astro.props;
     alt={alt}
     formats={["avif", "webp"]}
     layout="full-width"
-    sizes="(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+    sizes={`(min-width: 1280px) 1200px, (min-width: 768px) calc(100vw - 80px), calc((100vw - 40px) * ${phoneZoom})`}
     priority
     class="photo"
   />

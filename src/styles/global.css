@@ -24,12 +24,15 @@
   --text-section-title: 1.625rem;
   --text-brand: 1.625rem;
   --text-call-band: 1.4375rem;
+  --text-visit-title: 1.375rem;
+  --text-info-title: 1.375rem;
   --text-card-title: 1.375rem;
   --text-menu: 1.125rem;
   --text-lead: 1.0625rem;
   --text-intro: 1.0625rem;
   --text-page-link: 1.0625rem;
   --text-paragraph: 1rem;
+  --text-account: clamp(0.8125rem, 3.6vw, 0.9375rem);
   --text-note: 0.9375rem;
   --text-caption: 0.875rem;
   --text-small: 0.8125rem;
@@ -44,10 +47,13 @@
     --text-error-title: 2.625rem;
     --text-section-title: 2.625rem;
     --text-call-band: 1.75rem;
+    --text-visit-title: 2.625rem;
+    --text-info-title: 1.875rem;
     --text-card-title: 1.625rem;
     --text-lead: 1.1875rem;
     --text-page-link: 0.9375rem;
     --text-paragraph: 1.0625rem;
+    --text-account: 1rem;
   }
 }
 
