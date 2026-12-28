@@ -6,6 +6,8 @@ export const shop = {
   phoneInternational: "+48 606 719 452",
   phoneHref: "tel:+48606719452",
   whatsappHref: "https://wa.me/48606719452",
+  email: "kwiaty.rabka@gmail.com",
+  emailHref: "mailto:kwiaty.rabka@gmail.com",
   street: "ul. Jana Kilińskiego 46B",
   city: "34-700 Rabka-Zdrój",
   mapsHref:

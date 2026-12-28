@@ -1,0 +1,117 @@
+---
+import Phone from "../assets/icons/phone.svg";
+import { shop } from "../data/shop";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<a
+  class="floating-call"
+  href={shop.phoneHref}
+  aria-label={t("action.callNumber", { phone: shop.phone })}
+>
+  <Phone class="icon" aria-hidden="true" />
+  <span class="label" aria-hidden="true">
+    {t("action.call")}
+  </span>
+</a>
+
+<script>
+  const smallestMove = 6;
+  const expandDelay = 1200;
+
+  const link = document.querySelector<HTMLAnchorElement>(".floating-call");
+  let previousY = window.scrollY;
+  let expandTimer: number | undefined;
+
+  function setCompact(compact: boolean) {
+    link?.classList.toggle("compact", compact);
+    window.clearTimeout(expandTimer);
+    if (compact) {
+      expandTimer = window.setTimeout(() => setCompact(false), expandDelay);
+    }
+  }
+
+  function onScroll() {
+    const y = window.scrollY;
+    const distance = y - previousY;
+    if (Math.abs(distance) < smallestMove) return;
+    previousY = y;
+
+    setCompact(distance > smallestMove && y > 160);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>
+
+<style>
+  .floating-call {
+    position: fixed;
+    right: calc(1rem + env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 3rem;
+    padding: 0 1.25rem 0 1rem;
+    overflow: hidden;
+    border: 1.5px solid var(--color-green);
+    border-radius: 999px;
+    background-color: rgb(250 248 242 / 0.96);
+    box-shadow: 0 4px 14px rgb(31 42 34 / 0.14);
+    color: var(--color-green);
+    font-size: var(--text-note);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      gap 0.28s ease,
+      padding 0.28s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .floating-call:active {
+    box-shadow: 0 1px 4px rgb(31 42 34 / 0.18);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .label {
+    max-width: 6em;
+    overflow: hidden;
+    transition:
+      max-width 0.28s ease,
+      opacity 0.2s ease;
+  }
+
+  .floating-call.compact {
+    gap: 0;
+    padding: 0 0.84375rem;
+  }
+
+  .floating-call.compact .label {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .floating-call {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-call,
+    .label {
+      transition: none;
+    }
+  }
+</style>
