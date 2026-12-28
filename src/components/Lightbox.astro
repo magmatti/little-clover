@@ -1,0 +1,201 @@
+---
+import ChevronLeft from "../assets/icons/chevron_left.svg";
+import ChevronRight from "../assets/icons/chevron_right.svg";
+import X from "../assets/icons/x.svg";
+import { getLang, useTranslations } from "../i18n/utils";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+---
+
+<dialog class="lightbox" aria-label={t("photo.viewer")}>
+  <button class="round close" type="button" aria-label={t("photo.close")}>
+    <X class="icon" aria-hidden="true" />
+  </button>
+  <img class="photo" alt="" sizes="(min-width: 768px) 62vh, 100vw" />
+  <button class="round previous" type="button" aria-label={t("photo.previous")}>
+    <ChevronLeft class="icon" aria-hidden="true" />
+  </button>
+  <p class="counter" aria-live="polite"></p>
+  <button class="round next" type="button" aria-label={t("photo.next")}>
+    <ChevronRight class="icon" aria-hidden="true" />
+  </button>
+</dialog>
+
+<script>
+  const lightbox = document.querySelector<HTMLDialogElement>(".lightbox");
+  const photo = lightbox?.querySelector<HTMLImageElement>(".photo");
+  const counter = lightbox?.querySelector<HTMLElement>(".counter");
+  const buttons = [
+    ...document.querySelectorAll<HTMLButtonElement>(".photo-button"),
+  ];
+  let shown: HTMLButtonElement[] = [];
+  let current = 0;
+
+  function showPhoto(index: number) {
+    if (!photo || !counter) return;
+    current = (index + shown.length) % shown.length;
+    const {
+      src = "",
+      srcset = "",
+      ratio = "1",
+      alt = "",
+    } = shown[current].dataset;
+    photo.removeAttribute("src");
+    photo.srcset = srcset;
+    photo.src = src;
+    photo.alt = alt;
+    photo.style.setProperty("--ratio", ratio);
+    counter.textContent = `${current + 1} / ${shown.length}`;
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      shown = buttons.filter((item) => !item.closest("[hidden]"));
+      showPhoto(shown.indexOf(button));
+      lightbox?.showModal();
+    });
+  });
+
+  lightbox?.querySelector(".previous")?.addEventListener("click", () => {
+    showPhoto(current - 1);
+  });
+  lightbox?.querySelector(".next")?.addEventListener("click", () => {
+    showPhoto(current + 1);
+  });
+  lightbox?.querySelector(".close")?.addEventListener("click", () => {
+    lightbox.close();
+  });
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+  lightbox?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") showPhoto(current - 1);
+    if (event.key === "ArrowRight") showPhoto(current + 1);
+  });
+</script>
+
+<style>
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: calc(4.5rem + env(safe-area-inset-top)) 0.75rem
+      calc(1.5rem + env(safe-area-inset-bottom));
+    border: none;
+    background-color: rgb(31 42 34 / 0.94);
+    color: var(--color-cream);
+  }
+
+  .lightbox[open] {
+    display: grid;
+    grid-template-areas:
+      "photo photo photo"
+      "previous counter next";
+    grid-template-columns: 1fr auto 1fr;
+    gap: 1rem 1.5rem;
+    align-content: center;
+    align-items: center;
+  }
+
+  .lightbox::backdrop {
+    background: none;
+  }
+
+  .photo {
+    --photo-height: calc(
+      100dvh - 10rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+    );
+
+    grid-area: photo;
+    justify-self: center;
+    width: min(100%, var(--photo-height) * var(--ratio));
+    height: auto;
+    aspect-ratio: var(--ratio);
+    border-radius: 8px;
+    background-color: rgb(250 248 242 / 0.08);
+  }
+
+  .round {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .round:focus-visible {
+    outline-color: var(--color-cream);
+  }
+
+  .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 2;
+  }
+
+  .close {
+    position: absolute;
+    top: calc(0.75rem + env(safe-area-inset-top));
+    right: 0.75rem;
+  }
+
+  .previous {
+    grid-area: previous;
+    justify-self: end;
+  }
+
+  .next {
+    grid-area: next;
+    justify-self: start;
+  }
+
+  .counter {
+    grid-area: counter;
+    min-width: 4rem;
+    font-size: var(--text-caption);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .lightbox {
+      padding: 1.5rem;
+      background-color: rgb(31 42 34 / 0.92);
+    }
+
+    .lightbox[open] {
+      grid-template-areas:
+        "previous photo next"
+        ". counter .";
+      grid-template-columns: auto auto auto;
+      gap: 0.75rem 1rem;
+      justify-content: center;
+    }
+
+    .photo {
+      --photo-height: min(82vh, 100dvh - 6rem);
+
+      width: min(80vw - 8rem, var(--photo-height) * var(--ratio));
+      border-radius: 10px;
+    }
+
+    .close {
+      top: 1.25rem;
+      right: 1.25rem;
+    }
+  }
+</style>
+
+<style is:global>
+  html:has(.lightbox[open]) {
+    overflow: hidden;
+  }
+</style>
