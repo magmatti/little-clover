@@ -1,0 +1,194 @@
+---
+import heroPhoto from "../../assets/photos/bouquets/delicate_pink_roses.jpg";
+import { gallery } from "../../data/gallery";
+import { shop } from "../../data/shop";
+import { getLang, useTranslations } from "../../i18n/utils";
+import Page from "../../layouts/Page.astro";
+import CallBand from "../CallBand.astro";
+import Lightbox from "../Lightbox.astro";
+import PageHero from "../PageHero.astro";
+import PhotoButton from "../PhotoButton.astro";
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+const groups = [
+  {
+    category: "bouquets",
+    title: t("common.bouquets"),
+    photos: gallery.bouquets,
+  },
+  {
+    category: "weddings",
+    title: t("common.weddings"),
+    photos: gallery.weddings,
+  },
+  {
+    category: "funerals",
+    title: t("common.funerals"),
+    photos: gallery.funerals,
+  },
+];
+
+const filters = [{ category: "all", title: t("gallery.all") }, ...groups];
+---
+
+<Page
+  title={t("gallery.pageTitle", { name: shop.name })}
+  description={t("gallery.description", { name: shop.name })}
+  page="gallery"
+>
+  <PageHero
+    title={t("nav.gallery")}
+    image={heroPhoto}
+    alt={t("gallery.heroAlt")}
+  />
+
+  <section class="gallery">
+    <div class="filters" role="group" aria-label={t("gallery.filters")}>
+      {filters.map(({ category, title }) => (
+        <button
+          class="filter"
+          type="button"
+          data-category={category}
+          aria-pressed={category === "all" ? "true" : "false"}
+        >
+          {title}
+        </button>
+      ))}
+    </div>
+    {groups.map(({ category, title, photos }) => (
+      <div class="group" data-category={category}>
+        <h2 class="title">{title}</h2>
+        <ul class="photos">
+          {photos.map(({ image, alt }) => (
+            <li>
+              <PhotoButton
+                image={image}
+                alt={alt[lang]}
+                sizes="(min-width: 1280px) 288px, (min-width: 768px) calc(25vw - 32px), calc(50vw - 25px)"
+                class="photo"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <CallBand text={t("gallery.callBand")} />
+  <Lightbox />
+</Page>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>(".filter");
+  const groups = document.querySelectorAll<HTMLElement>(".group");
+
+  function showCategory(category: string) {
+    filters.forEach((filter) => {
+      filter.setAttribute(
+        "aria-pressed",
+        filter.dataset.category === category ? "true" : "false",
+      );
+    });
+
+    groups.forEach((group) => {
+      group.hidden = category !== "all" && group.dataset.category !== category;
+    });
+  }
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", () => {
+      showCategory(filter.dataset.category ?? "all");
+    });
+  });
+</script>
+
+<style>
+  .gallery {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .filter {
+    min-height: 3rem;
+    padding: 0.375rem 1rem;
+    border: 1.5px solid var(--color-green);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--color-green);
+    font-family: inherit;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+  }
+
+  .filter[aria-pressed="true"] {
+    background-color: var(--color-green);
+    color: white;
+  }
+
+  .group {
+    margin-bottom: 2.5rem;
+  }
+
+  .title {
+    margin-bottom: 1rem;
+    font-size: var(--text-gallery-title);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    list-style: none;
+  }
+
+  .photo {
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (min-width: 48rem) {
+    .gallery {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 3.5rem 2.5rem 5.5rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.625rem;
+      margin-bottom: 3rem;
+    }
+
+    .filter {
+      min-height: 2.75rem;
+      padding: 0 1.25rem;
+      font-size: var(--text-note);
+    }
+
+    .group {
+      margin-bottom: 3.5rem;
+    }
+
+    .title {
+      margin-bottom: 1.5rem;
+    }
+
+    .photos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>
