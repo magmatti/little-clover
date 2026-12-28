@@ -1,3 +1,6 @@
+const postalCode = "34-700";
+const town = "Rabka-Zdrój";
+
 export const shop = {
   name: "Kwiaciarnia Koniczynka",
   shortName: "Koniczynka",
@@ -10,7 +13,9 @@ export const shop = {
   email: "kwiaty.rabka@gmail.com",
   emailHref: "mailto:kwiaty.rabka@gmail.com",
   street: "ul. Jana Kilińskiego 46B",
-  city: "34-700 Rabka-Zdrój",
+  postalCode,
+  town,
+  city: `${postalCode} ${town}`,
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Kwiaciarnia%20Koniczynka%2C%20Jana%20Kili%C5%84skiego%2046B%2C%2034-700%20Rabka-Zdr%C3%B3j",
   mapEmbedHref: {
@@ -21,8 +26,8 @@ export const shop = {
   ratingMax: 5,
   ratingDate: new Date("2026-12-28"),
   hours: {
-    weekdays: "8:00–17:00",
-    saturday: "8:00–16:00",
+    weekdays: { opens: "8:00", closes: "17:00" },
+    saturday: { opens: "8:00", closes: "16:00" },
   },
   nip: "7351013517",
   regon: "490587126",

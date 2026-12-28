@@ -1,0 +1,43 @@
+---
+import { shop } from "../../data/shop";
+
+const { weekdays, saturday } = shop.hours;
+
+function getHours(dayOfWeek: string[], opens: string, closes: string) {
+  return {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek,
+    opens: opens.padStart(5, "0"),
+    closes: closes.padStart(5, "0"),
+  };
+}
+
+const florist = {
+  "@context": "https://schema.org",
+  "@type": "Florist",
+  name: shop.name,
+  telephone: shop.phoneInternational,
+  email: shop.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: shop.street,
+    postalCode: shop.postalCode,
+    addressLocality: shop.town,
+    addressCountry: "PL",
+  },
+  openingHoursSpecification: [
+    getHours(
+      ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      weekdays.opens,
+      weekdays.closes,
+    ),
+    getHours(["Saturday"], saturday.opens, saturday.closes),
+  ],
+};
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(florist)}
+/>

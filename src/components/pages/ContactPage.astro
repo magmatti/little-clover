@@ -12,12 +12,14 @@ import ContactLinks from "../shared/ContactLinks.astro";
 import CopyButton from "../shared/CopyButton.astro";
 import MapPanel from "../shared/MapPanel.astro";
 import PageHero from "../shared/PageHero.astro";
+import StructuredData from "../shared/StructuredData.astro";
 
 const t = useTranslations(getLang(Astro.currentLocale));
 
 const [beforeStreet, afterStreet] = t("contact.visit.address").split(
   "{street}",
 );
+const { weekdays, saturday } = shop.hours;
 const recipientDetails = `${shop.bank.recipient}, ${shop.street}, ${shop.city}`;
 const accountDigits = shop.bank.account.replaceAll(" ", "");
 ---
@@ -42,11 +44,11 @@ const accountDigits = shop.bank.account.replaceAll(" ", "");
     <dl class="hours-card">
       <div class="day">
         <dt>{t("contact.hours.weekdays")}</dt>
-        <dd class="time">{shop.hours.weekdays}</dd>
+        <dd class="time">{`${weekdays.opens}–${weekdays.closes}`}</dd>
       </div>
       <div class="day">
         <dt>{t("contact.hours.saturday")}</dt>
-        <dd class="time">{shop.hours.saturday}</dd>
+        <dd class="time">{`${saturday.opens}–${saturday.closes}`}</dd>
       </div>
       <div class="day">
         <dt>{t("contact.hours.sunday")}</dt>
@@ -155,6 +157,8 @@ const accountDigits = shop.bank.account.replaceAll(" ", "");
       </div>
     </div>
   </section>
+
+  <StructuredData />
 </Page>
 
 <style>
