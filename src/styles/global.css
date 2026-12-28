@@ -21,10 +21,13 @@
   --text-page-title: 2.375rem;
   --text-title: 2rem;
   --text-error-title: 2rem;
+  --text-section-title: 1.625rem;
   --text-brand: 1.625rem;
   --text-call-band: 1.4375rem;
+  --text-card-title: 1.375rem;
   --text-menu: 1.125rem;
   --text-lead: 1.0625rem;
+  --text-intro: 1.0625rem;
   --text-page-link: 1.0625rem;
   --text-paragraph: 1rem;
   --text-note: 0.9375rem;
@@ -39,7 +42,9 @@
     --text-page-title: 3.5rem;
     --text-title: 3rem;
     --text-error-title: 2.625rem;
+    --text-section-title: 2.625rem;
     --text-call-band: 1.75rem;
+    --text-card-title: 1.625rem;
     --text-lead: 1.1875rem;
     --text-page-link: 0.9375rem;
     --text-paragraph: 1.0625rem;

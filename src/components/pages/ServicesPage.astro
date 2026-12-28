@@ -1,0 +1,236 @@
+---
+import { Picture } from "astro:assets";
+import Flower from "../../assets/icons/flower_2.svg";
+import Heart from "../../assets/icons/heart.svg";
+import Phone from "../../assets/icons/phone.svg";
+import Ribbon from "../../assets/icons/ribbon.svg";
+import Truck from "../../assets/icons/truck.svg";
+import flowerboxes from "../../assets/photos/bouquets/two_white_flowerboxes.jpg";
+import interior from "../../assets/photos/shop/interior.jpg";
+import { shop } from "../../data/shop";
+import { getLang, useTranslations } from "../../i18n/utils";
+import Page from "../../layouts/Page.astro";
+import Button from "../Button.astro";
+import CallBand from "../CallBand.astro";
+import PageHero from "../PageHero.astro";
+
+const t = useTranslations(getLang(Astro.currentLocale));
+
+const services = [
+  {
+    Icon: Flower,
+    title: t("services.bouquets.title"),
+    paragraphs: [t("services.bouquets.p1")],
+  },
+  {
+    Icon: Ribbon,
+    title: t("services.funeral.title"),
+    paragraphs: [t("services.funeral.p1")],
+  },
+  {
+    Icon: Heart,
+    title: t("services.wedding.title"),
+    paragraphs: [
+      t("services.wedding.p1"),
+      t("services.wedding.p2"),
+      t("services.wedding.p3"),
+    ],
+  },
+  {
+    Icon: Truck,
+    title: t("services.delivery.title"),
+    paragraphs: [t("services.delivery.p1"), t("services.delivery.p2")],
+  },
+];
+---
+
+<Page
+  title={t("services.pageTitle", { name: shop.name })}
+  description={t("services.description")}
+  page="services"
+>
+  <PageHero
+    title={t("nav.services")}
+    image={interior}
+    alt={t("common.interiorAlt")}
+    widePosition="50% 37%"
+  />
+
+  <section class="intro">
+    <div class="intro-text">
+      <h2 class="intro-title">{t("services.intro.title")}</h2>
+      <p class="intro-lead">{t("services.intro.text")}</p>
+      <div class="intro-call">
+        <Button href={shop.phoneHref}>
+          <Phone class="phone-icon" aria-hidden="true" />
+          {t("action.call")}
+        </Button>
+      </div>
+    </div>
+    <div class="intro-photo">
+      <Picture
+        src={flowerboxes}
+        alt={t("services.intro.photoAlt")}
+        formats={["avif", "webp"]}
+        layout="full-width"
+        sizes="(min-width: 1280px) 618px, (min-width: 1100px) 50vw, calc(100vw - 80px)"
+        class="photo"
+      />
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="cards">
+      {services.map(({ Icon, title, paragraphs }) => (
+        <article class="card">
+          <span class="card-circle">
+            <Icon class="card-icon" aria-hidden="true" />
+          </span>
+          <h3 class="card-title">{title}</h3>
+          {paragraphs.map((paragraph) => (
+            <p class="card-text">{paragraph}</p>
+          ))}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CallBand text={t("common.orderQuestion")} />
+</Page>
+
+<style>
+  .intro {
+    padding: 3rem 1.25rem;
+  }
+
+  .intro-title {
+    margin-bottom: 1.25rem;
+    font-size: var(--text-section-title);
+    line-height: 1.15;
+  }
+
+  .intro-lead {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted-strong);
+    font-size: var(--text-intro);
+  }
+
+  .intro-call {
+    display: grid;
+  }
+
+  .phone-icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    stroke-width: 1.8;
+  }
+
+  .intro-photo {
+    display: none;
+  }
+
+  .photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: 50% 70%;
+  }
+
+  .services {
+    border-top: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background-color: white;
+  }
+
+  .cards {
+    display: grid;
+    gap: 1.5rem;
+    padding: 3rem 1.25rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+    border-radius: 16px;
+    background-color: var(--color-cream);
+  }
+
+  .card-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background-color: var(--color-green-pale);
+    color: var(--color-green);
+  }
+
+  .card-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    stroke-width: 1.8;
+  }
+
+  .card-title {
+    margin: 1rem 0 0.625rem;
+    font-size: var(--text-card-title);
+    font-weight: 600;
+  }
+
+  .card-text {
+    color: var(--color-muted-strong);
+  }
+
+  .card-text + .card-text {
+    margin-top: 0.625rem;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4rem;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem;
+    }
+
+    .intro-text {
+      flex: 1 1 26.25rem;
+      min-width: 0;
+    }
+
+    .intro-call {
+      display: block;
+    }
+
+    .intro-photo {
+      display: block;
+      flex: 1 1 32.5rem;
+      min-width: 0;
+    }
+
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(26.25rem, 1fr));
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 5.5rem 2.5rem;
+    }
+
+    .card {
+      padding: 2.5rem;
+    }
+
+    .card-circle {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+
+    .card-title {
+      margin: 1.25rem 0 0.75rem;
+    }
+  }
+</style>

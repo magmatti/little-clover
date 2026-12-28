@@ -6,12 +6,13 @@ interface Props {
   title: string;
   image: ImageMetadata;
   alt: string;
+  widePosition?: string;
 }
 
-const { title, image, alt } = Astro.props;
+const { title, image, alt, widePosition = "center" } = Astro.props;
 ---
 
-<section class="hero">
+<section class="hero" style={`--wide-position: ${widePosition}`}>
   <h1 class="title">{title}</h1>
   <Picture
     src={image}
@@ -57,6 +58,7 @@ const { title, image, alt } = Astro.props;
     .photo {
       aspect-ratio: 3 / 1;
       border-radius: 16px;
+      object-position: var(--wide-position);
     }
   }
 </style>
