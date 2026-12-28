@@ -1,10 +1,10 @@
 ---
 import { Picture } from "astro:assets";
-import flowerbox from "../../assets/photos/bouquets/pink_flowerbox.jpg";
-import wreath from "../../assets/photos/funerals/wreath_white_roses.jpg";
-import altar from "../../assets/photos/weddings/altar_white_flowers.webp";
+import flowerbox from "../../assets/photos/gallery/bouquets/bouquet3.jpg";
+import wreath from "../../assets/photos/gallery/funerals/funeral1.jpg";
+import altar from "../../assets/photos/gallery/weddings/wedding1.webp";
 import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
-import ArrowLink from "../ArrowLink.astro";
+import ArrowLink from "../shared/ArrowLink.astro";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

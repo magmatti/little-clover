@@ -8,10 +8,10 @@ import entrance from "../../assets/photos/shop/entrance_wide.jpg";
 import { shop } from "../../data/shop";
 import { getLang, useTranslations } from "../../i18n/utils";
 import Page from "../../layouts/Page.astro";
-import ContactLinks from "../ContactLinks.astro";
-import CopyButton from "../CopyButton.astro";
-import MapPanel from "../MapPanel.astro";
-import PageHero from "../PageHero.astro";
+import ContactLinks from "../shared/ContactLinks.astro";
+import CopyButton from "../shared/CopyButton.astro";
+import MapPanel from "../shared/MapPanel.astro";
+import PageHero from "../shared/PageHero.astro";
 
 const t = useTranslations(getLang(Astro.currentLocale));
 

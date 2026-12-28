@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import interior from "../../assets/photos/shop/interior.jpg";
 import { shop } from "../../data/shop";
 import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
-import ArrowLink from "../ArrowLink.astro";
+import ArrowLink from "../shared/ArrowLink.astro";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

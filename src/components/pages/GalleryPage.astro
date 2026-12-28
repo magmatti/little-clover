@@ -1,13 +1,13 @@
 ---
-import heroPhoto from "../../assets/photos/bouquets/delicate_pink_roses.jpg";
+import heroPhoto from "../../assets/photos/gallery/bouquets/bouquet8.jpg";
 import { gallery } from "../../data/gallery";
 import { shop } from "../../data/shop";
 import { getLang, useTranslations } from "../../i18n/utils";
 import Page from "../../layouts/Page.astro";
-import CallBand from "../CallBand.astro";
-import Lightbox from "../Lightbox.astro";
-import PageHero from "../PageHero.astro";
-import PhotoButton from "../PhotoButton.astro";
+import CallBand from "../shared/CallBand.astro";
+import Lightbox from "../shared/Lightbox.astro";
+import PageHero from "../shared/PageHero.astro";
+import PhotoButton from "../shared/PhotoButton.astro";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);

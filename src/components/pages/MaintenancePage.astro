@@ -6,8 +6,8 @@ import entrance from "../../assets/photos/shop/entrance.jpg";
 import { shop } from "../../data/shop";
 import { getLang, useTranslations } from "../../i18n/utils";
 import Base from "../../layouts/Base.astro";
-import ContactButtons from "../ContactButtons.astro";
-import LangSwitch from "../LangSwitch.astro";
+import ContactButtons from "../shared/ContactButtons.astro";
+import LangSwitch from "../shared/LangSwitch.astro";
 
 const t = useTranslations(getLang(Astro.currentLocale));
 ---

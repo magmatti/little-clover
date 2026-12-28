@@ -3,9 +3,9 @@ import { Picture } from "astro:assets";
 import entrance from "../../assets/photos/shop/entrance.jpg";
 import { shop } from "../../data/shop";
 import { getLang, getPageUrl, useTranslations } from "../../i18n/utils";
-import ArrowLink from "../ArrowLink.astro";
-import ContactLinks from "../ContactLinks.astro";
-import MapPanel from "../MapPanel.astro";
+import ArrowLink from "../shared/ArrowLink.astro";
+import ContactLinks from "../shared/ContactLinks.astro";
+import MapPanel from "../shared/MapPanel.astro";
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
