@@ -12,18 +12,21 @@ const galleryHref = getPageUrl("gallery", lang);
 
 const cards = [
   {
+    category: "bouquets",
     title: t("common.bouquets"),
     image: flowerbox,
     alt: t("home.offer.bouquetsAlt"),
     position: "50% 40%",
   },
   {
+    category: "weddings",
     title: t("common.weddings"),
     image: altar,
     alt: t("home.offer.weddingAlt"),
     position: "50% 90%",
   },
   {
+    category: "funerals",
     title: t("common.funerals"),
     image: wreath,
     alt: t("home.offer.funeralAlt"),
@@ -41,8 +44,8 @@ const cards = [
       </ArrowLink>
     </div>
     <div class="cards">
-      {cards.map(({ title, image, alt, position }) => (
-        <a class="card" href={galleryHref}>
+      {cards.map(({ category, title, image, alt, position }) => (
+        <a class="card" href={`${galleryHref}#${category}`}>
           <Picture
             src={image}
             alt={alt}

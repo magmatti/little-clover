@@ -48,6 +48,7 @@ const filters = [{ category: "all", title: t("gallery.all") }, ...groups];
     <div class="filters" role="group" aria-label={t("gallery.filters")}>
       {filters.map(({ category, title }) => (
         <button
+          id={category}
           class="filter"
           type="button"
           data-category={category}
@@ -101,6 +102,7 @@ const filters = [{ category: "all", title: t("gallery.all") }, ...groups];
     filter.addEventListener("click", () => {
       showCategory(filter.dataset.category ?? "all");
     });
+    if (location.hash === `#${filter.id}`) filter.click();
   });
 </script>
 
@@ -128,6 +130,7 @@ const filters = [{ category: "all", title: t("gallery.all") }, ...groups];
     font-weight: 600;
     line-height: 1.25;
     cursor: pointer;
+    scroll-margin-top: 6rem;
   }
 
   .filter[aria-pressed="true"] {
