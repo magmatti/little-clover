@@ -1,0 +1,10 @@
+OpenStreetMap
+
+File: src/assets/map/shop_area.jpg
+Source: https://www.openstreetmap.org/#map=17/49.607705/19.931841 (standard map, 28 December 2026)
+
+Map data (c) OpenStreetMap contributors, available under the Open Database
+License (ODbL) 1.0.
+
+Copyright and license: https://www.openstreetmap.org/copyright
+License text: https://opendatacommons.org/licenses/odbl/1-0/

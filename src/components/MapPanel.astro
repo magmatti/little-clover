@@ -1,5 +1,7 @@
 ---
+import { Picture } from "astro:assets";
 import MapPin from "../assets/icons/map_pin.svg";
+import area from "../assets/map/shop_area.jpg";
 import { shop } from "../data/shop";
 import { getLang, useTranslations } from "../i18n/utils";
 
@@ -8,13 +10,18 @@ const t = useTranslations(lang);
 ---
 
 <div class="map">
+  <Picture
+    src={area}
+    alt={t("contact.map.pictureAlt", { street: shop.street })}
+    formats={["avif", "webp"]}
+    class="picture"
+  />
   <MapPin class="pin" aria-hidden="true" />
   <button class="show" type="button">
     {t("contact.map.show")}
   </button>
-  <p>{t("contact.map.note")}</p>
-  <a class="link" href={shop.mapsHref}>
-    {t("contact.map.open")}
+  <a class="credit" href="https://www.openstreetmap.org/copyright">
+    {t("contact.map.credit")}
   </a>
   <template>
     <iframe
@@ -29,67 +36,86 @@ const t = useTranslations(lang);
 
 <script>
   document.querySelectorAll<HTMLElement>(".map").forEach((map) => {
-    const button = map.querySelector<HTMLButtonElement>(".show");
     const template = map.querySelector("template");
 
-    button?.addEventListener("click", () => {
+    function showMap() {
       if (!template) return;
       map.replaceChildren(template.content.cloneNode(true));
       map.querySelector("iframe")?.focus();
-    });
+    }
+
+    map.querySelector(".show")?.addEventListener("click", showMap);
+    map.querySelector(".picture")?.addEventListener("click", showMap);
   });
 </script>
 
 <style>
   .map {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
     position: relative;
     height: 100%;
     min-height: inherit;
-    padding: 1.25rem;
     overflow: hidden;
     border-radius: 16px;
     background-color: var(--color-map);
-    color: var(--color-muted-soft);
-    font-size: var(--text-caption);
-    text-align: center;
+  }
+
+  .picture {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 62.5rem;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    filter: saturate(0.6);
+    cursor: pointer;
   }
 
   .pin {
-    width: 2.25rem;
-    height: 2.25rem;
-    color: var(--color-green);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2.75rem;
+    height: 2.75rem;
+    transform: translate(-50%, -92%);
+    color: white;
+    fill: var(--color-green);
     stroke-width: 1.6;
+    filter: drop-shadow(0 2px 3px rgb(31 42 34 / 0.35));
+    pointer-events: none;
   }
 
   .show {
+    position: absolute;
+    bottom: 2.25rem;
+    left: 50%;
     min-height: 2.75rem;
     padding: 0 1.5rem;
+    transform: translateX(-50%);
     border: none;
     border-radius: 999px;
     background-color: var(--color-green);
+    box-shadow: 0 4px 14px rgb(31 42 34 / 0.25);
     color: white;
     font-family: inherit;
     font-size: var(--text-note);
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
   }
 
-  .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--color-green);
-    font-weight: 600;
-    text-decoration: underline;
+  .credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.125rem 0.5rem;
+    border-top-left-radius: 6px;
+    background-color: rgb(250 248 242 / 0.85);
+    color: var(--color-muted);
+    font-size: var(--text-label);
   }
 
-  .link:hover {
-    color: var(--color-green-dark);
+  .credit:hover {
+    text-decoration: underline;
   }
 
   .frame {

@@ -29,7 +29,9 @@ licensed for reuse. All rights reserved.
 Third-party files keep their own licenses and are not covered by the MIT
 license above: the Montserrat and Playfair Display fonts (SIL Open Font
 License 1.1), the Lucide icons (ISC, partly MIT) and the flag-icons flags
-(MIT). Their license texts are in licenses/. The Google "G" logo and the
+(MIT). Their license texts are in licenses/. The map picture in src/assets/map/ is
+made from OpenStreetMap ((c) OpenStreetMap contributors, Open Database License),
+see licenses/openstreetmap_notice.txt. The Google "G" logo and the
 WhatsApp logo are trademarks of Google LLC and WhatsApp LLC (Meta), used on
 the website under their owners' brand guidelines; they are not licensed for
 any other use.
