@@ -20,7 +20,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
     <div class="photo">
       <Picture
         src={entrance}
-        alt={t("maintenance.photoAlt")}
+        alt={t("common.entranceAlt")}
         formats={["avif", "webp"]}
         layout="full-width"
         sizes="(min-width: 1024px) 43vw, 100vw"
@@ -50,7 +50,7 @@ const t = useTranslations(getLang(Astro.currentLocale));
         <h1 class="title">{t("maintenance.title")}</h1>
         <p class="lead">{t("maintenance.lead")}</p>
         <p class="orders">{t("maintenance.orders")}</p>
-        <ContactButtons />
+        <ContactButtons stacked />
         <p class="address">
           <span class="address-part">
             <MapPin class="pin" aria-hidden="true" />
